@@ -1,0 +1,1276 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ApeRatnapura - Your Local Marketplace</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        /* Previous CSS remains the same, adding new styles for user dropdown */
+        
+        .user-menu {
+            position: relative;
+            display: inline-block;
+        }
+        
+        .user-dropdown {
+            position: absolute;
+            top: 100%;
+            right: 0;
+            background: white;
+            width: 200px;
+            box-shadow: 0 8px 16px rgba(0, 0, 0, 0.15);
+            border-radius: 8px;
+            opacity: 0;
+            visibility: hidden;
+            transition: all 0.3s ease;
+            z-index: 1000;
+            margin-top: 10px;
+        }
+        
+        .user-dropdown.active {
+            opacity: 1;
+            visibility: visible;
+        }
+        
+        .user-dropdown ul {
+            list-style: none;
+            padding: 10px 0;
+        }
+        
+        .user-dropdown li {
+            margin: 0;
+        }
+        
+        .user-dropdown a {
+            display: flex;
+            align-items: center;
+            padding: 10px 15px;
+            color: var(--dark);
+            text-decoration: none;
+            transition: all 0.2s;
+        }
+        
+        .user-dropdown a:hover {
+            background: #f5f5f5;
+            color: var(--primary);
+        }
+        
+        .user-dropdown i {
+            margin-right: 10px;
+            width: 20px;
+            text-align: center;
+            color: var(--primary);
+        }
+        
+        .user-info {
+            display: flex;
+            align-items: center;
+            cursor: pointer;
+            padding: 5px 10px;
+            border-radius: 4px;
+            transition: background 0.3s;
+        }
+        
+        .user-info:hover {
+            background: rgba(255, 255, 255, 0.1);
+        }
+        
+        .user-avatar {
+            width: 32px;
+            height: 32px;
+            background: var(--primary);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-weight: bold;
+            margin-right: 8px;
+        }
+        
+        .user-name {
+            color: white;
+            font-weight: 500;
+            margin-right: 5px;
+        }
+        
+        /* Hide login button when user is logged in */
+        .user-logged-in .login-btn {
+            display: none;
+        }
+        
+        .user-logged-out .user-menu {
+            display: none;
+        }
+        
+        /* Rest of your existing CSS remains the same */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        :root {
+            --primary: #2a41e8;
+            --secondary: #ff6b6b;
+            --dark: #333;
+            --light: #f8f9fa;
+            --gray: #777;
+        }
+
+        body {
+            background-color: var(--light);
+            color: var(--dark);
+            line-height: 1.6;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        /* Header Styles */
+        header {
+            background-color: #fff;
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+
+        .header-top {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 15px 0;
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+            text-decoration: none;
+        }
+
+        .logo-icon {
+            font-size: 32px;
+            color: var(--primary);
+            margin-right: 10px;
+        }
+
+        .logo-text {
+            font-size: 28px;
+            font-weight: 700;
+            color: var(--primary);
+        }
+
+        .logo-text span {
+            color: var(--secondary);
+        }
+
+        .search-bar {
+            flex: 1;
+            max-width: 600px;
+            margin: 0 20px;
+            position: relative;
+        }
+
+        .search-bar input {
+            width: 100%;
+            padding: 12px 20px;
+            border: 1px solid #ddd;
+            border-radius: 30px;
+            font-size: 16px;
+            outline: none;
+            transition: all 0.3s;
+        }
+
+        .search-bar input:focus {
+            border-color: var(--primary);
+            box-shadow: 0 0 0 2px rgba(42, 65, 232, 0.2);
+        }
+
+        .search-bar button {
+            position: absolute;
+            right: 5px;
+            top: 5px;
+            background: var(--primary);
+            color: white;
+            border: none;
+            border-radius: 30px;
+            padding: 7px 20px;
+            cursor: pointer;
+            transition: background 0.3s;
+        }
+
+        .search-bar button:hover {
+            background: #1a2fc1;
+        }
+
+        .user-actions {
+            display: flex;
+            align-items: center;
+        }
+
+        .user-actions a {
+            color: #555;
+            text-decoration: none;
+            margin-left: 15px;
+            font-weight: 500;
+            transition: color 0.3s;
+        }
+
+        .user-actions a:hover {
+            color: var(--primary);
+        }
+
+        .user-actions .post-ad {
+            background: var(--secondary);
+            color: white;
+            padding: 8px 15px;
+            border-radius: 4px;
+            font-weight: 600;
+        }
+
+        .user-actions .post-ad:hover {
+            background: #ff5252;
+            color: white;
+        }
+
+        /* Navigation */
+        nav {
+            background: var(--primary);
+            padding: 12px 0;
+            position: relative;
+        }
+
+        .nav-links {
+            display: flex;
+            list-style: none;
+            justify-content: space-between;
+            flex-wrap: wrap;
+        }
+
+        .nav-links li {
+            position: relative;
+            flex: 1;
+            min-width: 120px;
+            text-align: center;
+        }
+
+        .nav-links > li > a {
+            color: white;
+            text-decoration: none;
+            font-weight: 500;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: opacity 0.3s;
+            padding: 8px 12px;
+            border-radius: 4px;
+            cursor: pointer;
+            white-space: nowrap;
+        }
+
+        .nav-links > li > a:hover {
+            background: rgba(255, 255, 255, 0.1);
+        }
+
+        .nav-links i {
+            margin-right: 8px;
+        }
+
+        /* Dropdown Menu */
+        .dropdown-menu {
+            position: absolute;
+            top: 100%;
+            left: 50%;
+            transform: translateX(-50%) translateY(10px);
+            background: white;
+            width: 280px;
+            box-shadow: 0 8px 16px rgba(0, 0, 0, 0.15);
+            border-radius: 8px;
+            opacity: 0;
+            visibility: hidden;
+            transition: all 0.3s ease;
+            z-index: 1000;
+            max-height: 400px;
+            overflow-y: visible;
+        }
+
+        .dropdown-menu.active {
+            opacity: 1;
+            visibility: visible;
+            transform: translateX(-50%) translateY(0);
+        }
+
+        .dropdown-menu ul {
+            list-style: none;
+            padding: 15px 0;
+        }
+
+        .dropdown-menu li {
+            margin: 0;
+        }
+
+        .dropdown-menu a {
+            display: flex;
+            align-items: center;
+            padding: 12px 20px;
+            color: var(--dark);
+            text-decoration: none;
+            transition: all 0.2s;
+        }
+
+        .dropdown-menu a:hover {
+            background: #f5f5f5;
+            color: var(--primary);
+            padding-left: 25px;
+        }
+
+        .dropdown-menu i {
+            margin-right: 10px;
+            width: 20px;
+            text-align: center;
+            color: var(--primary);
+        }
+
+        /* Close dropdown when clicking elsewhere */
+        .overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: transparent;
+            z-index: 99;
+            display: none;
+        }
+
+        /* Hero Section */
+        .hero {
+            background: linear-gradient(135deg, var(--primary), #6a11cb);
+            color: white;
+            padding: 60px 0;
+            text-align: center;
+            margin-bottom: 40px;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .hero::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1440 320"><path fill="%23ffffff" fill-opacity="0.1" d="M0,96L48,112C96,128,192,160,288,186.7C384,213,480,235,576,213.3C672,192,768,128,864,128C960,128,1056,192,1152,192C1248,192,1344,128,1392,96L1440,64L1440,320L1392,320C1344,320,1248,320,1152,320C1056,320,960,320,864,320C768,320,672,320,576,320C480,320,384,320,288,320C192,320,96,320,48,320L0,320Z"></path></svg>');
+            background-size: cover;
+            background-position: center;
+        }
+
+        .hero-content {
+            position: relative;
+            z-index: 1;
+        }
+
+        .hero h1 {
+            font-size: 42px;
+            margin-bottom: 15px;
+        }
+
+        .hero p {
+            font-size: 18px;
+            max-width: 700px;
+            margin: 0 auto 25px;
+        }
+
+        .hero-buttons {
+            display: flex;
+            justify-content: center;
+            gap: 15px;
+        }
+
+        .btn {
+            padding: 12px 25px;
+            border-radius: 4px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s;
+            text-decoration: none;
+            display: inline-block;
+        }
+
+        .btn-primary {
+            background: white;
+            color: var(--primary);
+        }
+
+        .btn-primary:hover {
+            background: #f0f0f0;
+            transform: translateY(-2px);
+        }
+
+        .btn-secondary {
+            background: transparent;
+            color: white;
+            border: 2px solid white;
+        }
+
+        .btn-secondary:hover {
+            background: rgba(255, 255, 255, 0.1);
+            transform: translateY(-2px);
+        }
+
+        /* Categories Section */
+        .categories {
+            padding: 40px 0;
+        }
+
+        .section-title {
+            font-size: 28px;
+            margin-bottom: 30px;
+            text-align: center;
+            color: var(--dark);
+            position: relative;
+            padding-bottom: 15px;
+        }
+
+        .section-title::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 80px;
+            height: 3px;
+            background: var(--primary);
+        }
+
+        .categories-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+            gap: 25px;
+        }
+
+        .category-card {
+            background: white;
+            border-radius: 8px;
+            padding: 25px 15px;
+            text-align: center;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.05);
+            transition: all 0.3s;
+            cursor: pointer;
+            text-decoration: none;
+            color: var(--dark);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .category-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 4px;
+            background: var(--primary);
+            transform: scaleX(0);
+            transition: transform 0.3s;
+        }
+
+        .category-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 8px 20px rgba(0, 0, 0, 0.1);
+        }
+
+        .category-card:hover::before {
+            transform: scaleX(1);
+        }
+
+        .category-icon {
+            font-size: 36px;
+            margin-bottom: 15px;
+            color: var(--primary);
+            transition: transform 0.3s;
+        }
+
+        .category-card:hover .category-icon {
+            transform: scale(1.1);
+        }
+
+        .category-name {
+            font-size: 18px;
+            font-weight: 600;
+        }
+
+        /* Featured Listings */
+        .featured-listings {
+            padding: 40px 0;
+            background: white;
+            margin: 40px 0;
+        }
+
+        .listings-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 30px;
+        }
+
+        .view-all {
+            color: var(--primary);
+            text-decoration: none;
+            font-weight: 600;
+            display: flex;
+            align-items: center;
+        }
+
+        .view-all i {
+            margin-left: 5px;
+            transition: transform 0.3s;
+        }
+
+        .view-all:hover i {
+            transform: translateX(3px);
+        }
+
+        .listings-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+            gap: 25px;
+        }
+
+        .listing-card {
+            border-radius: 8px;
+            overflow: hidden;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+            transition: all 0.3s;
+            background: white;
+        }
+
+        .listing-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 8px 20px rgba(0, 0, 0, 0.12);
+        }
+
+        .listing-image {
+            height: 180px;
+            background-color: #f0f0f0;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: #999;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .listing-image::after {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(to bottom, rgba(0,0,0,0) 70%, rgba(0,0,0,0.1) 100%);
+        }
+
+        .listing-image i {
+            font-size: 48px;
+            opacity: 0.7;
+        }
+
+        .listing-details {
+            padding: 15px;
+        }
+
+        .listing-price {
+            font-size: 20px;
+            font-weight: 700;
+            color: var(--primary);
+            margin-bottom: 8px;
+        }
+
+        .listing-title {
+            font-size: 16px;
+            margin-bottom: 10px;
+            font-weight: 600;
+        }
+
+        .listing-location {
+            color: var(--gray);
+            font-size: 14px;
+            display: flex;
+            align-items: center;
+        }
+
+        .listing-location i {
+            margin-right: 5px;
+        }
+
+        /* Footer */
+        footer {
+            background: #1a1a2e;
+            color: white;
+            padding: 50px 0 20px;
+        }
+
+        .footer-content {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 30px;
+            margin-bottom: 40px;
+        }
+
+        .footer-column h3 {
+            font-size: 18px;
+            margin-bottom: 20px;
+            position: relative;
+            padding-bottom: 10px;
+        }
+
+        .footer-column h3::after {
+            content: '';
+            position: absolute;
+            left: 0;
+            bottom: 0;
+            width: 40px;
+            height: 3px;
+            background: var(--primary);
+        }
+
+        .footer-links {
+            list-style: none;
+        }
+
+        .footer-links li {
+            margin-bottom: 10px;
+        }
+
+        .footer-links a {
+            color: #b0b0b0;
+            text-decoration: none;
+            transition: color 0.3s;
+        }
+
+        .footer-links a:hover {
+            color: white;
+        }
+
+        .social-links {
+            display: flex;
+            gap: 15px;
+            margin-top: 15px;
+        }
+
+        .social-links a {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            width: 36px;
+            height: 36px;
+            background: rgba(255, 255, 255, 0.1);
+            border-radius: 50%;
+            color: white;
+            text-decoration: none;
+            transition: all 0.3s;
+        }
+
+        .social-links a:hover {
+            background: var(--primary);
+            transform: translateY(-3px);
+        }
+
+        .footer-bottom {
+            text-align: center;
+            padding-top: 20px;
+            border-top: 1px solid #333;
+            color: #b0b0b0;
+            font-size: 14px;
+        }
+
+        /* Responsive Design */
+        @media (max-width: 768px) {
+            .header-top {
+                flex-direction: column;
+            }
+
+            .search-bar {
+                margin: 15px 0;
+                max-width: 100%;
+            }
+
+            .user-actions {
+                margin-top: 10px;
+            }
+
+            .hero h1 {
+                font-size: 32px;
+            }
+
+            .categories-grid {
+                grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
+            }
+
+            .listings-header {
+                flex-direction: column;
+                align-items: flex-start;
+            }
+
+            .view-all {
+                margin-top: 10px;
+            }
+            
+            .dropdown-menu {
+                width: 250px;
+                left: 50%;
+                transform: translateX(-50%) translateY(10px);
+            }
+            
+            .nav-links {
+                flex-wrap: wrap;
+            }
+            
+            .nav-links li {
+                flex: 0 0 50%;
+                margin-bottom: 10px;
+            }
+            
+            .user-dropdown {
+                right: -50px;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .nav-links li {
+                flex: 0 0 100%;
+            }
+            
+            .dropdown-menu {
+                width: 220px;
+            }
+            
+            .user-dropdown {
+                right: -80px;
+            }
+        }
+    </style>
+</head>
+<body class="user-logged-out">
+    <!-- Overlay to close dropdowns when clicking elsewhere -->
+    <div class="overlay" id="overlay"></div>
+
+    <!-- Header -->
+    <header>
+        <div class="container">
+            <div class="header-top">
+                <a href="#" class="logo">
+                    <div class="logo-icon">
+                        <i class="fas fa-gem"></i>
+                    </div>
+                    <div class="logo-text">Ape<span>Ratnapura</span></div>
+                </a>
+                <div class="search-bar">
+                    <input type="text" placeholder="What are you looking for in Ratnapura?">
+                    <button>Search</button>
+                </div>
+                <div class="user-actions">
+                    <!-- Login Button (shown when user is logged out) -->
+                    <a href="login.html" class="login-btn"><i class="fas fa-user"></i> Login</a>
+                    
+                    <!-- User Menu (shown when user is logged in) -->
+                    <div class="user-menu">
+                        <div class="user-info" id="userInfo">
+                            <div class="user-avatar" id="userAvatar">U</div>
+                            <span class="user-name" id="userName">User</span>
+                            <i class="fas fa-chevron-down"></i>
+                        </div>
+                        <div class="user-dropdown" id="userDropdown">
+                            <ul>
+                                <li><a href="#"><i class="fas fa-user-circle"></i> My Profile</a></li>
+                                <li><a href="#"><i class="fas fa-list"></i> My Listings</a></li>
+                                <li><a href="#"><i class="fas fa-heart"></i> Favorites</a></li>
+                                <li><a href="#"><i class="fas fa-cog"></i> Settings</a></li>
+                                <li><a href="#" id="logoutBtn"><i class="fas fa-sign-out-alt"></i> Logout</a></li>
+                            </ul>
+                        </div>
+                    </div>
+                    
+                    <a href="#" class="post-ad"><i class="fas fa-plus"></i> Post an Ad</a>
+                </div>
+            </div>
+        </div>
+        <nav>
+            <div class="container">
+                <ul class="nav-links">
+                    <li><a href="#"><i class="fas fa-home"></i> Home</a></li>
+                    <li>
+                        <a href="#" class="dropdown-trigger" data-target="food-dropdown"><i class="fas fa-utensils"></i> Food</a>
+                        <div class="dropdown-menu" id="food-dropdown">
+                            <ul>
+                                <li><a href="#"><i class="fas fa-birthday-cake"></i> Cakes</a></li>
+                                <li><a href="#"><i class="fas fa-pizza-slice"></i> Pizza</a></li>
+                                <li><a href="#"><i class="fas fa-hamburger"></i> Burgers</a></li>
+                                <li><a href="#"><i class="fas fa-ice-cream"></i> Desserts</a></li>
+                                <li><a href="#"><i class="fas fa-coffee"></i> Beverages</a></li>
+                                <li><a href="#"><i class="fas fa-drumstick-bite"></i> Chicken</a></li>
+                            </ul>
+                        </div>
+                    </li>
+                    <li>
+                        <a href="#" class="dropdown-trigger" data-target="accommodation-dropdown"><i class="fas fa-bed"></i> Accommodation</a>
+                        <div class="dropdown-menu" id="accommodation-dropdown">
+                            <ul>
+                                <li><a href="#"><i class="fas fa-hotel"></i> Hotels</a></li>
+                                <li><a href="#"><i class="fas fa-home"></i> Guest Houses</a></li>
+                                <li><a href="#"><i class="fas fa-campground"></i> Camping Sites</a></li>
+                                <li><a href="#"><i class="fas fa-swimming-pool"></i> Resorts</a></li>
+                                <li><a href="#"><i class="fas fa-mountain"></i> Eco Lodges</a></li>
+                                <li><a href="#"><i class="fas fa-building"></i> Apartments</a></li>
+                            </ul>
+                        </div>
+                    </li>
+                    <li>
+                        <a href="#" class="dropdown-trigger" data-target="services-dropdown"><i class="fas fa-tools"></i> Services</a>
+                        <div class="dropdown-menu" id="services-dropdown">
+                            <ul>
+                                <li><a href="#"><i class="fas fa-bolt"></i> Electrician Work</a></li>
+                                <li><a href="#"><i class="fas fa-broom"></i> House Cleaning</a></li>
+                                <li><a href="#"><i class="fas fa-wrench"></i> Plumbing</a></li>
+                                <li><a href="#"><i class="fas fa-paint-roller"></i> Painting</a></li>
+                                <li><a href="#"><i class="fas fa-truck-moving"></i> Moving Services</a></li>
+                                <li><a href="#"><i class="fas fa-tree"></i> Gardening</a></li>
+                            </ul>
+                        </div>
+                    </li>
+                    <li>
+                        <a href="#" class="dropdown-trigger" data-target="vehicles-dropdown"><i class="fas fa-car"></i> Vehicles</a>
+                        <div class="dropdown-menu" id="vehicles-dropdown">
+                            <ul>
+                                <li><a href="#"><i class="fas fa-car"></i> Cars</a></li>
+                                <li><a href="#"><i class="fas fa-motorcycle"></i> Motorcycles</a></li>
+                                <li><a href="#"><i class="fas fa-truck"></i> Trucks</a></li>
+                                <li><a href="#"><i class="fas fa-bus"></i> Buses</a></li>
+                                <li><a href="#"><i class="fas fa-bicycle"></i> Bicycles</a></li>
+                            </ul>
+                        </div>
+                    </li>
+                    <li>
+                        <a href="#" class="dropdown-trigger" data-target="property-dropdown"><i class="fas fa-home"></i> Property</a>
+                        <div class="dropdown-menu" id="property-dropdown">
+                            <ul>
+                                <li><a href="#"><i class="fas fa-home"></i> Houses for Sale</a></li>
+                                <li><a href="#"><i class="fas fa-building"></i> Apartments</a></li>
+                                <li><a href="#"><i class="fas fa-warehouse"></i> Commercial</a></li>
+                                <li><a href="#"><i class="fas fa-map-marked-alt"></i> Land</a></li>
+                                <li><a href="#"><i class="fas fa-key"></i> Rentals</a></li>
+                            </ul>
+                        </div>
+                    </li>
+                </ul>
+            </div>
+        </nav>
+    </header>
+
+    <!-- Rest of your HTML content remains the same -->
+    <!-- Hero Section -->
+    <section class="hero">
+        <div class="container">
+            <div class="hero-content">
+                <h1>Discover Everything in Ratnapura</h1>
+                <p>Find the best cake shops, restaurants, properties, vehicles, and services in Ratnapura. Your local marketplace for all needs!</p>
+                <div class="hero-buttons">
+                    <a href="#" class="btn btn-primary">Browse Categories</a>
+                    <a href="#" class="btn btn-secondary">Sell Your Item</a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Categories Section -->
+    <section class="categories">
+        <div class="container">
+            <h2 class="section-title">Popular Categories</h2>
+            <div class="categories-grid">
+                <!-- Category cards remain the same -->
+                <a href="#" class="category-card">
+                    <div class="category-icon">
+                        <i class="fas fa-birthday-cake"></i>
+                    </div>
+                    <div class="category-name">Cake Shops</div>
+                </a>
+                
+                <a href="#" class="category-card">
+                    <div class="category-icon">
+                        <i class="fas fa-utensils"></i>
+                    </div>
+                    <div class="category-name">Restaurant</div>
+                </a>
+                
+                <a href="#" class="category-card">
+                    <div class="category-icon">
+                        <i class="fas fa-hotel"></i>
+                    </div>
+                    <div class="category-name">Hotel</div>
+                </a>
+                
+                <a href="#" class="category-card">
+                    <div class="category-icon">
+                        <i class="fas fa-hard-hat"></i>
+                    </div>
+                    <div class="category-name">Construction</div>
+                </a>
+                
+                <a href="#" class="category-card">
+                    <div class="category-icon">
+                        <i class="fas fa-car-side"></i>
+                    </div>
+                    <div class="category-name">Vehicle Rental</div>
+                </a>
+                
+                <a href="#" class="category-card">
+                    <div class="category-icon">
+                        <i class="fas fa-map-marked-alt"></i>
+                    </div>
+                    <div class="category-name">Land Sale</div>
+                </a>
+                
+                <a href="#" class="category-card">
+                    <div class="category-icon">
+                        <i class="fas fa-home"></i>
+                    </div>
+                    <div class="category-name">House Sale</div>
+                </a>
+                
+                <a href="#" class="category-card">
+                    <div class="category-icon">
+                        <i class="fas fa-bolt"></i>
+                    </div>
+                    <div class="category-name">Electrician Work</div>
+                </a>
+                
+                <a href="#" class="category-card">
+                    <div class="category-icon">
+                        <i class="fas fa-broom"></i>
+                    </div>
+                    <div class="category-name">House Cleaning</div>
+                </a>
+                
+                <a href="#" class="category-card">
+                    <div class="category-icon">
+                        <i class="fas fa-plug"></i>
+                    </div>
+                    <div class="category-name">Electric Item Sale</div>
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Featured Listings -->
+    <section class="featured-listings">
+        <div class="container">
+            <div class="listings-header">
+                <h2 class="section-title">Featured Listings</h2>
+                <a href="#" class="view-all">View All <i class="fas fa-arrow-right"></i></a>
+            </div>
+            <div class="listings-grid">
+                <!-- Listing 1 -->
+                <div class="listing-card">
+                    <div class="listing-image">
+                        <i class="fas fa-home"></i>
+                    </div>
+                    <div class="listing-details">
+                        <div class="listing-price">Rs 8,500,000</div>
+                        <div class="listing-title">3 Bedroom House in Ratnapura Town</div>
+                        <div class="listing-location">
+                            <i class="fas fa-map-marker-alt"></i> Ratnapura Town
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Listing 2 -->
+                <div class="listing-card">
+                    <div class="listing-image">
+                        <i class="fas fa-car"></i>
+                    </div>
+                    <div class="listing-details">
+                        <div class="listing-price">Rs 4,200,000</div>
+                        <div class="listing-title">Toyota Aqua 2015 Hybrid</div>
+                        <div class="listing-location">
+                            <i class="fas fa-map-marker-alt"></i> Pelmadulla
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Listing 3 -->
+                <div class="listing-card">
+                    <div class="listing-image">
+                        <i class="fas fa-utensils"></i>
+                    </div>
+                    <div class="listing-details">
+                        <div class="listing-price">Contact for Price</div>
+                        <div class="listing-title">New Restaurant Space for Rent</div>
+                        <div class="listing-location">
+                            <i class="fas fa-map-marker-alt"></i> Eheliyagoda
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Listing 4 -->
+                <div class="listing-card">
+                    <div class="listing-image">
+                        <i class="fas fa-birthday-cake"></i>
+                    </div>
+                    <div class="listing-details">
+                        <div class="listing-price">From Rs 1,500</div>
+                        <div class="listing-title">Custom Birthday Cakes - Sweet Delights</div>
+                        <div class="listing-location">
+                            <i class="fas fa-map-marker-alt"></i> Kuruwita
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-column">
+                    <h3>About ApeRatnapura</h3>
+                    <ul class="footer-links">
+                        <li><a href="#">About Us</a></li>
+                        <li><a href="#">Careers</a></li>
+                        <li><a href="#">Contact Us</a></li>
+                        <li><a href="#">Privacy Policy</a></li>
+                        <li><a href="#">Terms of Service</a></li>
+                    </ul>
+                </div>
+                <div class="footer-column">
+                    <h3>Help & Support</h3>
+                    <ul class="footer-links">
+                        <li><a href="#">Help Center</a></li>
+                        <li><a href="#">Community Guidelines</a></li>
+                        <li><a href="#">Safety Tips</a></li>
+                        <li><a href="#">FAQs</a></li>
+                    </ul>
+                </div>
+                <div class="footer-column">
+                    <h3>Popular Categories</h3>
+                    <ul class="footer-links">
+                        <li><a href="#">Cake Shops</a></li>
+                        <li><a href="#">Restaurants</a></li>
+                        <li><a href="#">Property Sale</a></li>
+                        <li><a href="#">Vehicle Rental</a></li>
+                        <li><a href="#">Construction</a></li>
+                    </ul>
+                </div>
+                <div class="footer-column">
+                    <h3>Connect With Us</h3>
+                    <ul class="footer-links">
+                        <li><a href="#"><i class="fas fa-phone"></i> +94 71 547 1234</a></li>
+                        <li><a href="#"><i class="fas fa-envelope"></i> aperatnapura@gmail.com</a></li>
+                        <li><a href="#"><i class="fas fa-map-marker-alt"></i> Ratnapura, Sri Lanka</a></li>
+                    </ul>
+                    <div class="social-links">
+                        <a href="#"><i class="fab fa-facebook-f"></i></a>
+                        <a href="#"><i class="fab fa-twitter"></i></a>
+                        <a href="#"><i class="fab fa-instagram"></i></a>
+                        <a href="#"><i class="fab fa-youtube"></i></a>
+                    </div>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2025 ApeRatnapura. All rights reserved. Made By InnovaX.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // User authentication state management
+        let currentUser = null;
+
+        // Check if user is logged in on page load
+        document.addEventListener('DOMContentLoaded', function() {
+            checkAuthStatus();
+            
+            // Initialize dropdown functionality
+            initializeDropdowns();
+            
+            // Initialize user dropdown
+            initializeUserDropdown();
+        });
+
+        // Check authentication status
+        async function checkAuthStatus() {
+            try {
+                const response = await fetch('/api/auth/status', {
+                    credentials: 'include'
+                });
+                
+                if (response.ok) {
+                    const data = await response.json();
+                    if (data.authenticated) {
+                        currentUser = data.user;
+                        updateUIForLoggedInUser();
+                    } else {
+                        updateUIForLoggedOutUser();
+                    }
+                } else {
+                    updateUIForLoggedOutUser();
+                }
+            } catch (error) {
+                console.error('Error checking auth status:', error);
+                updateUIForLoggedOutUser();
+            }
+        }
+
+        // Update UI for logged in user
+        function updateUIForLoggedInUser() {
+            document.body.classList.remove('user-logged-out');
+            document.body.classList.add('user-logged-in');
+            
+            // Update user info
+            document.getElementById('userName').textContent = currentUser.name;
+            document.getElementById('userAvatar').textContent = currentUser.name.charAt(0).toUpperCase();
+            
+            // Update navigation to show 5 dropdowns (already implemented in HTML)
+            console.log('User logged in:', currentUser.name);
+        }
+
+        // Update UI for logged out user
+        function updateUIForLoggedOutUser() {
+            document.body.classList.remove('user-logged-in');
+            document.body.classList.add('user-logged-out');
+            currentUser = null;
+        }
+
+        // Initialize dropdown functionality
+        function initializeDropdowns() {
+            const dropdownTriggers = document.querySelectorAll('.dropdown-trigger');
+            const overlay = document.getElementById('overlay');
+            let activeDropdown = null;
+            
+            dropdownTriggers.forEach(trigger => {
+                trigger.addEventListener('click', function(e) {
+                    e.preventDefault();
+                    e.stopPropagation();
+                    
+                    const targetId = this.getAttribute('data-target');
+                    const targetDropdown = document.getElementById(targetId);
+                    
+                    if (activeDropdown && activeDropdown !== targetDropdown) {
+                        activeDropdown.classList.remove('active');
+                    }
+                    
+                    targetDropdown.classList.toggle('active');
+                    
+                    if (targetDropdown.classList.contains('active')) {
+                        activeDropdown = targetDropdown;
+                        overlay.style.display = 'block';
+                    } else {
+                        activeDropdown = null;
+                        overlay.style.display = 'none';
+                    }
+                });
+            });
+            
+            overlay.addEventListener('click', function() {
+                if (activeDropdown) {
+                    activeDropdown.classList.remove('active');
+                    activeDropdown = null;
+                    this.style.display = 'none';
+                }
+            });
+            
+            document.addEventListener('click', function(e) {
+                if (activeDropdown && !activeDropdown.contains(e.target) && 
+                    !e.target.classList.contains('dropdown-trigger')) {
+                    activeDropdown.classList.remove('active');
+                    activeDropdown = null;
+                    overlay.style.display = 'none';
+                }
+            });
+        }
+
+        // Initialize user dropdown
+        function initializeUserDropdown() {
+            const userInfo = document.getElementById('userInfo');
+            const userDropdown = document.getElementById('userDropdown');
+            const logoutBtn = document.getElementById('logoutBtn');
+            let userDropdownActive = false;
+
+            userInfo.addEventListener('click', function(e) {
+                e.stopPropagation();
+                userDropdown.classList.toggle('active');
+                userDropdownActive = userDropdown.classList.contains('active');
+            });
+
+            // Close user dropdown when clicking elsewhere
+            document.addEventListener('click', function() {
+                if (userDropdownActive) {
+                    userDropdown.classList.remove('active');
+                    userDropdownActive = false;
+                }
+            });
+
+            // Logout functionality
+            logoutBtn.addEventListener('click', async function(e) {
+                e.preventDefault();
+                
+                try {
+                    const response = await fetch('/api/logout', {
+                        method: 'POST',
+                        credentials: 'include'
+                    });
+                    
+                    if (response.ok) {
+                        updateUIForLoggedOutUser();
+                        window.location.href = '/';
+                    } else {
+                        alert('Logout failed. Please try again.');
+                    }
+                } catch (error) {
+                    console.error('Logout error:', error);
+                    alert('Logout failed. Please try again.');
+                }
+            });
+        }
+
+        // Search functionality
+        document.querySelector('.search-bar button').addEventListener('click', function() {
+            const searchTerm = document.querySelector('.search-bar input').value;
+            if (searchTerm.trim() !== '') {
+                alert(`Searching for: ${searchTerm}`);
+            } else {
+                alert('Please enter a search term');
+            }
+        });
+
+        // Hover effects
+        const categoryCards = document.querySelectorAll('.category-card');
+        categoryCards.forEach(card => {
+            card.addEventListener('mouseenter', function() {
+                this.style.transform = 'translateY(-5px)';
+            });
+            card.addEventListener('mouseleave', function() {
+                this.style.transform = 'translateY(0)';
+            });
+        });
+
+        const listingCards = document.querySelectorAll('.listing-card');
+        listingCards.forEach(card => {
+            card.addEventListener('mouseenter', function() {
+                this.style.transform = 'translateY(-5px)';
+            });
+            card.addEventListener('mouseleave', function() {
+                this.style.transform = 'translateY(0)';
+            });
+        });
+    </script>
+</body>
+</html>

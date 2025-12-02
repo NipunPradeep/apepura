@@ -1,0 +1,2926 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ApeRatnapura - Your Local Marketplace</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        :root {
+            --primary: #2a41e8;
+            --secondary: #ff6b6b;
+            --accent: #ffd166;
+            --dark: #333;
+            --light: #f8f9fa;
+            --gray: #777;
+        }
+
+        body {
+            background-color: var(--light);
+            color: var(--dark);
+            line-height: 1.6;
+            padding-top: 0;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        /* Header Styles */
+        header {
+            background: linear-gradient(135deg, #2a41e8 0%, #6a11cb 100%);
+            box-shadow: 0 4px 20px rgba(0, 0, 0, 0.15);
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            width: 100%;
+        }
+
+        .header-top {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 15px 0;
+            position: relative;
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+            text-decoration: none;
+            transition: transform 0.3s;
+        }
+
+        .logo:hover {
+            transform: scale(1.02);
+        }
+
+        .logo-icon {
+            margin-right: 15px;
+            filter: drop-shadow(0 2px 4px rgba(0, 0, 0, 0.2));
+        }
+
+        .logo-text {
+            font-size: 32px;
+            font-weight: 800;
+            color: white;
+            text-shadow: 0 2px 4px rgba(0, 0, 0, 0.2);
+            letter-spacing: 0.5px;
+        }
+
+        .logo-text span {
+            color: var(--accent);
+            position: relative;
+        }
+
+        .logo-text span::after {
+            content: '';
+            position: absolute;
+            bottom: -2px;
+            left: 0;
+            width: 100%;
+            height: 2px;
+            background: rgba(255, 255, 255, 0.5);
+            border-radius: 2px;
+        }
+
+        .search-bar {
+            flex: 1;
+            max-width: 600px;
+            margin: 0 30px;
+            position: relative;
+        }
+
+        .search-bar input {
+            width: 100%;
+            padding: 14px 25px;
+            border: none;
+            border-radius: 50px;
+            font-size: 16px;
+            outline: none;
+            transition: all 0.3s;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+            background: rgba(255, 255, 255, 0.95);
+        }
+
+        .search-bar input:focus {
+            background: white;
+            box-shadow: 0 4px 20px rgba(0, 0, 0, 0.15), 0 0 0 2px rgba(255, 255, 255, 0.3);
+        }
+
+        .search-bar button {
+            position: absolute;
+            right: 6px;
+            top: 6px;
+            background: linear-gradient(135deg, var(--secondary), #ff5252);
+            color: white;
+            border: none;
+            border-radius: 50px;
+            padding: 8px 25px;
+            cursor: pointer;
+            transition: all 0.3s;
+            font-weight: 600;
+            box-shadow: 0 2px 8px rgba(255, 107, 107, 0.4);
+        }
+
+        .search-bar button:hover {
+            background: linear-gradient(135deg, #ff5252, #ff3838);
+            transform: translateY(-1px);
+            box-shadow: 0 4px 12px rgba(255, 107, 107, 0.5);
+        }
+
+        .user-actions {
+            display: flex;
+            align-items: center;
+        }
+
+        .user-actions a {
+            color: white;
+            text-decoration: none;
+            margin-left: 15px;
+            font-weight: 500;
+            transition: all 0.3s;
+            display: flex;
+            align-items: center;
+            padding: 8px 15px;
+            border-radius: 6px;
+            background: rgba(255, 255, 255, 0.1);
+            backdrop-filter: blur(5px);
+        }
+
+        .user-actions a:hover {
+            background: rgba(255, 255, 255, 0.2);
+            transform: translateY(-1px);
+        }
+
+        .user-actions i {
+            margin-right: 8px;
+        }
+
+        .user-actions .post-ad {
+            background: linear-gradient(135deg, var(--accent), #ffb347);
+            color: #333;
+            padding: 10px 20px;
+            border-radius: 6px;
+            font-weight: 600;
+            box-shadow: 0 2px 8px rgba(255, 179, 71, 0.4);
+        }
+
+        .user-actions .post-ad:hover {
+            background: linear-gradient(135deg, #ffb347, #ff9e2d);
+            transform: translateY(-2px);
+            box-shadow: 0 4px 12px rgba(255, 179, 71, 0.5);
+            color: #222;
+        }
+
+        /* Admin Panel Button Styles */
+        .user-actions .admin-panel {
+            background: linear-gradient(135deg, #28a745, #20c997);
+            color: white;
+            padding: 10px 20px;
+            border-radius: 6px;
+            font-weight: 600;
+            box-shadow: 0 2px 8px rgba(40, 167, 69, 0.4);
+        }
+
+        .user-actions .admin-panel:hover {
+            background: linear-gradient(135deg, #20c997, #1e9e6e);
+            transform: translateY(-2px);
+            box-shadow: 0 4px 12px rgba(40, 167, 69, 0.5);
+        }
+
+        /* User Menu Styles */
+        .user-menu {
+            position: relative;
+            display: inline-block;
+        }
+        
+        .user-dropdown {
+            position: absolute;
+            top: 100%;
+            right: 0;
+            background: white;
+            width: 220px;
+            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.15);
+            border-radius: 12px;
+            opacity: 0;
+            visibility: hidden;
+            transition: all 0.3s ease;
+            z-index: 1000;
+            margin-top: 10px;
+            overflow: hidden;
+        }
+        
+        .user-dropdown.active {
+            opacity: 1;
+            visibility: visible;
+        }
+        
+        .user-dropdown::before {
+            content: '';
+            position: absolute;
+            top: -8px;
+            right: 20px;
+            width: 16px;
+            height: 16px;
+            background: white;
+            transform: rotate(45deg);
+            box-shadow: -2px -2px 5px rgba(0, 0, 0, 0.05);
+        }
+        
+        .user-dropdown ul {
+            list-style: none;
+            padding: 10px 0;
+        }
+        
+        .user-dropdown li {
+            margin: 0;
+        }
+        
+        .user-dropdown a {
+            display: flex;
+            align-items: center;
+            padding: 12px 20px;
+            color: var(--dark);
+            text-decoration: none;
+            transition: all 0.2s;
+        }
+        
+        .user-dropdown a:hover {
+            background: #f5f5f5;
+            color: var(--primary);
+            padding-left: 25px;
+        }
+        
+        .user-dropdown i {
+            margin-right: 12px;
+            width: 20px;
+            text-align: center;
+            color: var(--primary);
+        }
+        
+        .user-info {
+            display: flex;
+            align-items: center;
+            cursor: pointer;
+            padding: 8px 12px;
+            border-radius: 8px;
+            transition: background 0.3s;
+            background: rgba(255, 255, 255, 0.1);
+            backdrop-filter: blur(5px);
+        }
+        
+        .user-info:hover {
+            background: rgba(255, 255, 255, 0.2);
+        }
+        
+        .user-avatar {
+            width: 36px;
+            height: 36px;
+            background: linear-gradient(135deg, var(--accent), #ffb347);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: #333;
+            font-weight: bold;
+            margin-right: 10px;
+            box-shadow: 0 2px 5px rgba(0, 0, 0, 0.1);
+        }
+        
+        .user-name {
+            color: white;
+            font-weight: 600;
+            margin-right: 8px;
+        }
+        
+        /* Hide login button when user is logged in */
+        .user-logged-in .login-btn {
+            display: none;
+        }
+        
+        .user-logged-out .user-menu {
+            display: none;
+        }
+
+        /* Navigation */
+        nav {
+            background: rgba(255, 255, 255, 0.1);
+            backdrop-filter: blur(10px);
+            padding: 12px 0;
+            position: relative;
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+        }
+
+        .nav-links {
+            display: flex;
+            list-style: none;
+            justify-content: space-between;
+            flex-wrap: wrap;
+        }
+
+        .nav-links li {
+            position: relative;
+            flex: 1;
+            min-width: 120px;
+            text-align: center;
+        }
+
+        .nav-links > li > a {
+            color: white;
+            text-decoration: none;
+            font-weight: 600;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: all 0.3s;
+            padding: 10px 15px;
+            border-radius: 6px;
+            cursor: pointer;
+            white-space: nowrap;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .nav-links > li > a::before {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 50%;
+            width: 0;
+            height: 2px;
+            background: var(--accent);
+            transition: all 0.3s;
+            transform: translateX(-50%);
+        }
+
+        .nav-links > li > a:hover {
+            background: rgba(255, 255, 255, 0.1);
+        }
+
+        .nav-links > li > a:hover::before {
+            width: 80%;
+        }
+
+        .nav-links i {
+            margin-right: 8px;
+            font-size: 18px;
+        }
+
+        /* Dropdown Menu */
+        .dropdown-menu {
+            position: absolute;
+            top: 100%;
+            left: 50%;
+            transform: translateX(-50%) translateY(10px);
+            background: white;
+            width: 280px;
+            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.15);
+            border-radius: 12px;
+            opacity: 0;
+            visibility: hidden;
+            transition: all 0.3s ease;
+            z-index: 1000;
+            max-height: 400px;
+            overflow-y: visible;
+        }
+
+        .dropdown-menu.active {
+            opacity: 1;
+            visibility: visible;
+            transform: translateX(-50%) translateY(0);
+        }
+
+        .dropdown-menu ul {
+            list-style: none;
+            padding: 15px 0;
+        }
+
+        .dropdown-menu li {
+            margin: 0;
+        }
+
+        .dropdown-menu a {
+            display: flex;
+            align-items: center;
+            padding: 12px 20px;
+            color: var(--dark);
+            text-decoration: none;
+            transition: all 0.2s;
+        }
+
+        .dropdown-menu a:hover {
+            background: #f5f5f5;
+            color: var(--primary);
+            padding-left: 25px;
+        }
+
+        .dropdown-menu i {
+            margin-right: 10px;
+            width: 20px;
+            text-align: center;
+            color: var(--primary);
+        }
+
+        /* Close dropdown when clicking elsewhere */
+        .overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: transparent;
+            z-index: 99;
+            display: none;
+        }
+
+        /* Hero Section */
+        .hero {
+            background: linear-gradient(135deg, var(--primary), #6a11cb);
+            color: white;
+            padding: 60px 0;
+            text-align: center;
+            margin-bottom: 40px;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .hero::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1440 320"><path fill="%23ffffff" fill-opacity="0.1" d="M0,96L48,112C96,128,192,160,288,186.7C384,213,480,235,576,213.3C672,192,768,128,864,128C960,128,1056,192,1152,192C1248,192,1344,128,1392,96L1440,64L1440,320L1392,320C1344,320,1248,320,1152,320C1056,320,960,320,864,320C768,320,672,320,576,320C480,320,384,320,288,320C192,320,96,320,48,320L0,320Z"></path></svg>');
+            background-size: cover;
+            background-position: center;
+        }
+
+        .hero-content {
+            position: relative;
+            z-index: 1;
+        }
+
+        .hero h1 {
+            font-size: 42px;
+            margin-bottom: 15px;
+        }
+
+        .hero p {
+            font-size: 18px;
+            max-width: 700px;
+            margin: 0 auto 25px;
+        }
+
+        .hero-buttons {
+            display: flex;
+            justify-content: center;
+            gap: 15px;
+        }
+
+        .btn {
+            padding: 12px 25px;
+            border-radius: 4px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s;
+            text-decoration: none;
+            display: inline-block;
+        }
+
+        .btn-primary {
+            background: white;
+            color: var(--primary);
+        }
+
+        .btn-primary:hover {
+            background: #f0f0f0;
+            transform: translateY(-2px);
+        }
+
+        .btn-secondary {
+            background: transparent;
+            color: white;
+            border: 2px solid white;
+        }
+
+        .btn-secondary:hover {
+            background: rgba(255, 255, 255, 0.1);
+            transform: translateY(-2px);
+        }
+
+        /* Categories Section */
+        .categories {
+            padding: 40px 0;
+        }
+
+        .section-title {
+            font-size: 28px;
+            margin-bottom: 30px;
+            text-align: center;
+            color: var(--dark);
+            position: relative;
+            padding-bottom: 15px;
+        }
+
+        .section-title::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 80px;
+            height: 3px;
+            background: var(--primary);
+        }
+
+        .categories-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+            gap: 25px;
+        }
+
+        .category-card {
+            background: white;
+            border-radius: 8px;
+            padding: 25px 15px;
+            text-align: center;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.05);
+            transition: all 0.3s;
+            cursor: pointer;
+            text-decoration: none;
+            color: var(--dark);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .category-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 4px;
+            background: var(--primary);
+            transform: scaleX(0);
+            transition: transform 0.3s;
+        }
+
+        .category-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 8px 20px rgba(0, 0, 0, 0.1);
+        }
+
+        .category-card:hover::before {
+            transform: scaleX(1);
+        }
+
+        .category-icon {
+            font-size: 36px;
+            margin-bottom: 15px;
+            color: var(--primary);
+            transition: transform 0.3s;
+        }
+
+        .category-card:hover .category-icon {
+            transform: scale(1.1);
+        }
+
+        .category-name {
+            font-size: 18px;
+            font-weight: 600;
+        }
+
+        /* Category Listings */
+        .category-listings {
+            display: none;
+            padding: 40px 0;
+        }
+
+        .category-listings.active {
+            display: block;
+        }
+
+        .category-listings-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 30px;
+        }
+
+        .back-to-categories {
+            color: var(--primary);
+            text-decoration: none;
+            font-weight: 600;
+            display: flex;
+            align-items: center;
+        }
+
+        .back-to-categories i {
+            margin-right: 5px;
+            transition: transform 0.3s;
+        }
+
+        .back-to-categories:hover i {
+            transform: translateX(-3px);
+        }
+
+        /* Featured Listings */
+        .featured-listings {
+            padding: 40px 0;
+            background: white;
+            margin: 40px 0;
+        }
+
+        .listings-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 30px;
+        }
+
+        .view-all {
+            color: var(--primary);
+            text-decoration: none;
+            font-weight: 600;
+            display: flex;
+            align-items: center;
+        }
+
+        .view-all i {
+            margin-left: 5px;
+            transition: transform 0.3s;
+        }
+
+        .view-all:hover i {
+            transform: translateX(3px);
+        }
+
+        .listings-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+            gap: 25px;
+        }
+
+        .listing-card {
+            border-radius: 8px;
+            overflow: hidden;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+            transition: all 0.3s;
+            background: white;
+        }
+
+        .listing-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 8px 20px rgba(0, 0, 0, 0.12);
+        }
+
+        .listing-image {
+            height: 180px;
+            background-color: #f0f0f0;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: #999;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .listing-image::after {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(to bottom, rgba(0,0,0,0) 70%, rgba(0,0,0,0.1) 100%);
+        }
+
+        .listing-image i {
+            font-size: 48px;
+            opacity: 0.7;
+        }
+
+        .listing-details {
+            padding: 15px;
+        }
+
+        .listing-price {
+            font-size: 20px;
+            font-weight: 700;
+            color: var(--primary);
+            margin-bottom: 8px;
+        }
+
+        .listing-title {
+            font-size: 16px;
+            margin-bottom: 10px;
+            font-weight: 600;
+        }
+
+        .listing-location {
+            color: var(--gray);
+            font-size: 14px;
+            display: flex;
+            align-items: center;
+        }
+
+        .listing-location i {
+            margin-right: 5px;
+        }
+
+        /* Search Results Styles */
+        #searchMessage {
+            grid-column: 1 / -1;
+            background: #f8f9fa;
+            border-radius: 8px;
+            border: 2px dashed #dee2e6;
+            text-align: center;
+            padding: 40px;
+            color: #666;
+        }
+
+        #searchMessage h3 {
+            color: #495057;
+            margin-bottom: 10px;
+        }
+
+        #searchMessage p {
+            color: #6c757d;
+        }
+
+        /* Footer */
+        footer {
+            background: #1a1a2e;
+            color: white;
+            padding: 50px 0 20px;
+        }
+
+        .footer-content {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 30px;
+            margin-bottom: 40px;
+        }
+
+        .footer-column h3 {
+            font-size: 18px;
+            margin-bottom: 20px;
+            position: relative;
+            padding-bottom: 10px;
+        }
+
+        .footer-column h3::after {
+            content: '';
+            position: absolute;
+            left: 0;
+            bottom: 0;
+            width: 40px;
+            height: 3px;
+            background: var(--primary);
+        }
+
+        .footer-links {
+            list-style: none;
+        }
+
+        .footer-links li {
+            margin-bottom: 10px;
+        }
+
+        .footer-links a {
+            color: #b0b0b0;
+            text-decoration: none;
+            transition: color 0.3s;
+        }
+
+        .footer-links a:hover {
+            color: white;
+        }
+
+        .social-links {
+            display: flex;
+            gap: 15px;
+            margin-top: 15px;
+        }
+
+        .social-links a {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            width: 36px;
+            height: 36px;
+            background: rgba(255, 255, 255, 0.1);
+            border-radius: 50%;
+            color: white;
+            text-decoration: none;
+            transition: all 0.3s;
+        }
+
+        .social-links a:hover {
+            background: var(--primary);
+            transform: translateY(-3px);
+        }
+
+        .footer-bottom {
+            text-align: center;
+            padding-top: 20px;
+            border-top: 1px solid #333;
+            color: #b0b0b0;
+            font-size: 14px;
+        }
+
+        /* Additional content to ensure scrolling works */
+        .extra-content {
+            height: 1500px;
+            padding: 40px 0;
+            background: linear-gradient(to bottom, #f8f9fa, #e9ecef);
+        }
+
+        .content-section {
+            background: white;
+            padding: 30px;
+            margin: 20px 0;
+            border-radius: 8px;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.05);
+        }
+
+        /* Sell Item Modal Styles */
+        .modal {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.7);
+            z-index: 2000;
+            overflow-y: auto;
+        }
+
+        .modal-content {
+            background: white;
+            margin: 50px auto;
+            width: 90%;
+            max-width: 800px;
+            border-radius: 12px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.3);
+            animation: modalFadeIn 0.3s;
+        }
+
+        @keyframes modalFadeIn {
+            from { opacity: 0; transform: translateY(-50px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .modal-header {
+            background: linear-gradient(135deg, var(--primary), #6a11cb);
+            color: white;
+            padding: 20px 30px;
+            border-radius: 12px 12px 0 0;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .modal-header h2 {
+            margin: 0;
+            font-size: 24px;
+        }
+
+        .close-modal {
+            background: none;
+            border: none;
+            color: white;
+            font-size: 28px;
+            cursor: pointer;
+            transition: transform 0.3s;
+        }
+
+        .close-modal:hover {
+            transform: scale(1.2);
+        }
+
+        .modal-body {
+            padding: 30px;
+        }
+
+        .form-group {
+            margin-bottom: 20px;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 8px;
+            font-weight: 600;
+            color: var(--dark);
+        }
+
+        .form-control {
+            width: 100%;
+            padding: 12px 15px;
+            border: 1px solid #ddd;
+            border-radius: 6px;
+            font-size: 16px;
+            transition: all 0.3s;
+        }
+
+        .form-control:focus {
+            border-color: var(--primary);
+            box-shadow: 0 0 0 2px rgba(42, 65, 232, 0.2);
+            outline: none;
+        }
+
+        textarea.form-control {
+            min-height: 120px;
+            resize: vertical;
+        }
+
+        .upload-area {
+            border: 2px dashed #ddd;
+            border-radius: 6px;
+            padding: 30px;
+            text-align: center;
+            cursor: pointer;
+            transition: all 0.3s;
+            background: #f9f9f9;
+        }
+
+        .upload-area:hover {
+            border-color: var(--primary);
+            background: #f0f7ff;
+        }
+
+        .upload-area i {
+            font-size: 48px;
+            color: var(--primary);
+            margin-bottom: 15px;
+        }
+
+        .upload-area p {
+            margin: 0;
+            color: var(--gray);
+        }
+
+        .upload-area input {
+            display: none;
+        }
+
+        .preview-container {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+            margin-top: 15px;
+        }
+
+        .preview-item {
+            position: relative;
+            width: 100px;
+            height: 100px;
+            border-radius: 6px;
+            overflow: hidden;
+        }
+
+        .preview-item img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        .preview-item .file-size {
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            background: rgba(0, 0, 0, 0.7);
+            color: white;
+            font-size: 9px;
+            padding: 4px 2px;
+            text-align: center;
+            line-height: 1.3;
+            word-break: break-word;
+        }
+        
+        .preview-item .dimension-match {
+            position: absolute;
+            top: 5px;
+            left: 5px;
+            background: rgba(76, 175, 80, 0.9);
+            color: white;
+            padding: 3px 6px;
+            border-radius: 4px;
+            font-size: 10px;
+            font-weight: 600;
+            z-index: 5;
+        }
+        
+        .preview-item .dimension-warning {
+            position: absolute;
+            top: 5px;
+            left: 5px;
+            background: rgba(255, 152, 0, 0.9);
+            color: white;
+            padding: 3px 6px;
+            border-radius: 4px;
+            font-size: 10px;
+            font-weight: 600;
+            z-index: 5;
+        }
+
+        .remove-image {
+            position: absolute;
+            top: 5px;
+            right: 5px;
+            background: rgba(255, 107, 107, 0.9);
+            color: white;
+            border: none;
+            border-radius: 50%;
+            width: 24px;
+            height: 24px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            font-size: 12px;
+        }
+
+        .tags-container {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+            margin-top: 10px;
+        }
+
+        .tag {
+            background: #e9ecef;
+            padding: 6px 12px;
+            border-radius: 20px;
+            font-size: 14px;
+            display: flex;
+            align-items: center;
+            gap: 5px;
+        }
+
+        .tag-remove {
+            background: none;
+            border: none;
+            cursor: pointer;
+            color: var(--gray);
+        }
+
+        .tag-input {
+            flex: 1;
+            min-width: 120px;
+            border: none;
+            outline: none;
+            padding: 6px 0;
+        }
+
+        .form-row {
+            display: flex;
+            gap: 20px;
+        }
+
+        .form-row .form-group {
+            flex: 1;
+        }
+
+        .modal-footer {
+            padding: 20px 30px;
+            background: #f8f9fa;
+            border-radius: 0 0 12px 12px;
+            display: flex;
+            justify-content: flex-end;
+            gap: 15px;
+        }
+
+        .btn-cancel {
+            background: #6c757d;
+            color: white;
+            border: none;
+            padding: 10px 20px;
+            border-radius: 6px;
+            cursor: pointer;
+            font-weight: 600;
+            transition: all 0.3s;
+        }
+
+        .btn-cancel:hover {
+            background: #5a6268;
+        }
+
+        .btn-submit {
+            background: linear-gradient(135deg, var(--primary), #6a11cb);
+            color: white;
+            border: none;
+            padding: 10px 25px;
+            border-radius: 6px;
+            cursor: pointer;
+            font-weight: 600;
+            transition: all 0.3s;
+        }
+
+        .btn-submit:hover {
+            background: linear-gradient(135deg, #1a2fc1, #4d0ca1);
+            transform: translateY(-2px);
+        }
+
+        /* Login Required Message Styles */
+        .login-required-modal {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.7);
+            z-index: 2000;
+            overflow-y: auto;
+        }
+
+        .login-required-content {
+            background: white;
+            margin: 100px auto;
+            width: 90%;
+            max-width: 500px;
+            border-radius: 12px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.3);
+            animation: modalFadeIn 0.3s;
+            text-align: center;
+            padding: 40px 30px;
+        }
+
+        .login-required-content i {
+            font-size: 64px;
+            color: var(--primary);
+            margin-bottom: 20px;
+        }
+
+        .login-required-content h2 {
+            color: var(--dark);
+            margin-bottom: 15px;
+        }
+
+        .login-required-content p {
+            color: var(--gray);
+            margin-bottom: 25px;
+            line-height: 1.6;
+        }
+
+        .login-required-buttons {
+            display: flex;
+            justify-content: center;
+            gap: 15px;
+            margin-top: 25px;
+        }
+
+        /* Loading indicator */
+        .loading {
+            text-align: center;
+            padding: 40px;
+            color: var(--gray);
+        }
+        
+        .loading i {
+            font-size: 36px;
+            margin-bottom: 15px;
+            color: var(--primary);
+        }
+        
+        .loading p {
+            font-size: 16px;
+            margin: 0;
+        }
+        
+        /* Error message */
+        .error-message {
+            text-align: center;
+            padding: 40px;
+            color: var(--secondary);
+        }
+        
+        .error-message i {
+            font-size: 48px;
+            margin-bottom: 20px;
+        }
+        
+        .error-message h3 {
+            color: var(--secondary);
+            margin-bottom: 10px;
+        }
+        
+        .error-message p {
+            color: var(--gray);
+            margin-bottom: 20px;
+        }
+        
+        .retry-button {
+            background: var(--primary);
+            color: white;
+            border: none;
+            padding: 10px 20px;
+            border-radius: 6px;
+            cursor: pointer;
+            font-weight: 600;
+            transition: all 0.3s;
+        }
+        
+        .retry-button:hover {
+            background: #1a2fc1;
+            transform: translateY(-2px);
+        }
+
+        /* Responsive Design */
+        @media (max-width: 1024px) {
+            .logo-text {
+                font-size: 28px;
+            }
+        }
+        
+        @media (max-width: 768px) {
+            .header-top {
+                flex-direction: column;
+                padding: 15px 0 10px;
+            }
+
+            .logo {
+                margin-bottom: 15px;
+            }
+
+            .search-bar {
+                margin: 15px 0;
+                max-width: 100%;
+                width: 100%;
+            }
+
+            .user-actions {
+                margin-top: 15px;
+                width: 100%;
+                justify-content: center;
+            }
+            
+            .logo-text {
+                font-size: 24px;
+            }
+            
+            .user-dropdown {
+                right: -50px;
+            }
+
+            .hero h1 {
+                font-size: 32px;
+            }
+
+            .categories-grid {
+                grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
+            }
+
+            .listings-header {
+                flex-direction: column;
+                align-items: flex-start;
+            }
+
+            .view-all {
+                margin-top: 10px;
+            }
+            
+            .dropdown-menu {
+                width: 250px;
+                left: 50%;
+                transform: translateX(-50%) translateY(10px);
+            }
+            
+            .nav-links {
+                flex-wrap: wrap;
+            }
+            
+            .nav-links li {
+                flex: 0 0 50%;
+                margin-bottom: 10px;
+            }
+            
+            .modal-content {
+                width: 95%;
+                margin: 20px auto;
+            }
+            
+            .form-row {
+                flex-direction: column;
+                gap: 0;
+            }
+            
+            .login-required-buttons {
+                flex-direction: column;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .nav-links li {
+                flex: 0 0 100%;
+            }
+            
+            .dropdown-menu {
+                width: 220px;
+            }
+            
+            .user-dropdown {
+                right: -80px;
+            }
+            
+            .logo-text {
+                font-size: 20px;
+            }
+            
+            .modal-body {
+                padding: 20px;
+            }
+            
+            .modal-header {
+                padding: 15px 20px;
+            }
+            
+            .modal-footer {
+                padding: 15px 20px;
+            }
+        }
+    </style>
+</head>
+<body class="user-logged-out">
+    <!-- Overlay to close dropdowns when clicking elsewhere -->
+    <div class="overlay" id="overlay"></div>
+
+    <!-- Header -->
+    <header>
+        <div class="container">
+            <div class="header-top">
+                <a href="#" class="logo">
+                    <div class="logo-icon">
+                        <img src="logo.png" alt="Logo" style="height:80px;width:auto;display:block;">
+                    </div>
+                    <div class="logo-text">Ape<span>Ratnapura</span></div>
+                </a>
+                <div class="search-bar">
+                    <input type="text" placeholder="What are you looking for in Ratnapura?">
+                    <button>Search</button>
+                </div>
+                <div class="user-actions">
+                    <!-- Login Button (shown when user is logged out) -->
+                    <a href="login.html" class="login-btn"><i class="fas fa-user"></i> Login</a>
+                    
+                    <!-- User Menu (shown when user is logged in) -->
+                    <div class="user-menu">
+                        <div class="user-info" id="userInfo">
+                            <div class="user-avatar" id="userAvatar">U</div>
+                            <span class="user-name" id="userName">User</span>
+                            <i class="fas fa-chevron-down"></i>
+                        </div>
+                        <div class="user-dropdown" id="userDropdown">
+                            <ul>
+                                <li><a href="#"><i class="fas fa-user-circle"></i> My Profile</a></li>
+                                <li><a href="#"><i class="fas fa-list"></i> My Listings</a></li>
+                                <li><a href="#"><i class="fas fa-heart"></i> Favorites</a></li>
+                                <li><a href="#"><i class="fas fa-cog"></i> Settings</a></li>
+                                <li><a href="#" id="logoutBtn"><i class="fas fa-sign-out-alt"></i> Logout</a></li>
+                            </ul>
+                        </div>
+                    </div>
+                    
+                    <!-- Admin Panel Button (only visible to admin user) -->
+                    <a href="#" class="admin-panel" id="adminPanelBtn" style="display: none;"><i class="fas fa-cog"></i> Admin Panel</a>
+                    
+                    <a href="#" class="post-ad"><i class="fas fa-plus"></i> Post an Ad</a>
+                </div>
+            </div>
+        </div>
+        <nav>
+            <div class="container">
+                <ul class="nav-links">
+                    <li><a href="#" class="home-link"><i class="fas fa-home"></i> Home</a></li>
+                    <li>
+                        <a href="#" class="dropdown-trigger" data-target="food-dropdown"><i class="fas fa-utensils"></i> Food</a>
+                        <div class="dropdown-menu" id="food-dropdown">
+                            <ul>
+                                <li><a href="#" class="category-link" data-category="cakeShops"><i class="fas fa-birthday-cake"></i> Cakes</a></li>
+                                <li><a href="#" class="category-link" data-category="restaurant"><i class="fas fa-pizza-slice"></i> Pizza</a></li>
+                                <li><a href="#" class="category-link" data-category="restaurant"><i class="fas fa-hamburger"></i> Burgers</a></li>
+                                <li><a href="#" class="category-link" data-category="restaurant"><i class="fas fa-ice-cream"></i> Desserts</a></li>
+                                <li><a href="#" class="category-link" data-category="restaurant"><i class="fas fa-coffee"></i> Beverages</a></li>
+                                <li><a href="#" class="category-link" data-category="restaurant"><i class="fas fa-drumstick-bite"></i> Chicken</a></li>
+                            </ul>
+                        </div>
+                    </li>
+                    <li>
+                        <a href="#" class="dropdown-trigger" data-target="accommodation-dropdown"><i class="fas fa-bed"></i> Accommodation</a>
+                        <div class="dropdown-menu" id="accommodation-dropdown">
+                            <ul>
+                                <li><a href="#" class="category-link" data-category="hotel"><i class="fas fa-hotel"></i> Hotels</a></li>
+                                <li><a href="#" class="category-link" data-category="hotel"><i class="fas fa-home"></i> Guest Houses</a></li>
+                                <li><a href="#" class="category-link" data-category="hotel"><i class="fas fa-campground"></i> Camping Sites</a></li>
+                                <li><a href="#" class="category-link" data-category="hotel"><i class="fas fa-swimming-pool"></i> Resorts</a></li>
+                                <li><a href="#" class="category-link" data-category="hotel"><i class="fas fa-mountain"></i> Eco Lodges</a></li>
+                                <li><a href="#" class="category-link" data-category="hotel"><i class="fas fa-building"></i> Apartments</a></li>
+                            </ul>
+                        </div>
+                    </li>
+                    <li>
+                        <a href="#" class="dropdown-trigger" data-target="services-dropdown"><i class="fas fa-tools"></i> Services</a>
+                        <div class="dropdown-menu" id="services-dropdown">
+                            <ul>
+                                <li><a href="#" class="category-link" data-category="electrician"><i class="fas fa-bolt"></i> Electrician Work</a></li>
+                                <li><a href="#" class="category-link" data-category="cleaning"><i class="fas fa-broom"></i> House Cleaning</a></li>
+                                <li><a href="#" class="category-link" data-category="construction"><i class="fas fa-wrench"></i> Plumbing</a></li>
+                                <li><a href="#" class="category-link" data-category="construction"><i class="fas fa-paint-roller"></i> Painting</a></li>
+                                <li><a href="#" class="category-link" data-category="construction"><i class="fas fa-truck-moving"></i> Moving Services</a></li>
+                                <li><a href="#" class="category-link" data-category="construction"><i class="fas fa-tree"></i> Gardening</a></li>
+                            </ul>
+                        </div>
+                    </li>
+                    <li>
+                        <a href="#" class="dropdown-trigger" data-target="vehicles-dropdown"><i class="fas fa-car"></i> Vehicles</a>
+                        <div class="dropdown-menu" id="vehicles-dropdown">
+                            <ul>
+                                <li><a href="#" class="category-link" data-category="buyVehicle"><i class="fas fa-car"></i> Cars</a></li>
+                                <li><a href="#" class="category-link" data-category="buyVehicle"><i class="fas fa-motorcycle"></i> Motorcycles</a></li>
+                                <li><a href="#" class="category-link" data-category="buyVehicle"><i class="fas fa-truck"></i> Trucks</a></li>
+                                <li><a href="#" class="category-link" data-category="buyVehicle"><i class="fas fa-bus"></i> Buses</a></li>
+                                <li><a href="#" class="category-link" data-category="buyVehicle"><i class="fas fa-bicycle"></i> Bicycles</a></li>
+                            </ul>
+                        </div>
+                    </li>
+                    <li>
+                        <a href="#" class="dropdown-trigger" data-target="property-dropdown"><i class="fas fa-home"></i> Property</a>
+                        <div class="dropdown-menu" id="property-dropdown">
+                            <ul>
+                                <li><a href="#" class="category-link" data-category="houseSale"><i class="fas fa-home"></i> Houses for Sale</a></li>
+                                <li><a href="#" class="category-link" data-category="houseSale"><i class="fas fa-building"></i> Apartments</a></li>
+                                <li><a href="#" class="category-link" data-category="businessIndustry"><i class="fas fa-warehouse"></i> Commercial</a></li>
+                                <li><a href="#" class="category-link" data-category="landSale"><i class="fas fa-map-marked-alt"></i> Land</a></li>
+                                <li><a href="#" class="category-link" data-category="houseSale"><i class="fas fa-key"></i> Rentals</a></li>
+                            </ul>
+                        </div>
+                    </li>
+                </ul>
+            </div>
+        </nav>
+    </header>
+
+    <!-- Hero Section -->
+    <section class="hero">
+        <div class="container">
+            <div class="hero-content">
+                <h1>Discover Everything in Ratnapura</h1>
+                <p>Find the best cake shops, restaurants, properties, vehicles, and services in Ratnapura. Your local marketplace for all needs!</p>
+                <div class="hero-buttons">
+                    <a href="#categories" class="btn btn-primary">Browse Categories</a>
+                    <a href="#" class="btn btn-secondary" id="sellItemBtn">Sell Your Item</a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Categories Section -->
+    <section class="categories" id="categories">
+        <div class="container">
+            <h2 class="section-title">Popular Categories</h2>
+            <div class="categories-grid">
+                <!-- Original Categories -->
+                <a href="#" class="category-card" data-category="cakeShops">
+                    <div class="category-icon">
+                        <i class="fas fa-birthday-cake"></i>
+                    </div>
+                    <div class="category-name">Cake Shops</div>
+                </a>
+                
+                <a href="#" class="category-card" data-category="restaurant">
+                    <div class="category-icon">
+                        <i class="fas fa-utensils"></i>
+                    </div>
+                    <div class="category-name">Restaurant</div>
+                </a>
+                
+                <a href="#" class="category-card" data-category="hotel">
+                    <div class="category-icon">
+                        <i class="fas fa-hotel"></i>
+                    </div>
+                    <div class="category-name">Hotel</div>
+                </a>
+                
+                <a href="#" class="category-card" data-category="construction">
+                    <div class="category-icon">
+                        <i class="fas fa-hard-hat"></i>
+                    </div>
+                    <div class="category-name">Construction</div>
+                </a>
+                
+                <a href="#" class="category-card" data-category="vehicleRental">
+                    <div class="category-icon">
+                        <i class="fas fa-car-side"></i>
+                    </div>
+                    <div class="category-name">Vehicle Rental</div>
+                </a>
+                
+                <a href="#" class="category-card" data-category="landSale">
+                    <div class="category-icon">
+                        <i class="fas fa-map-marked-alt"></i>
+                    </div>
+                    <div class="category-name">Land Sale</div>
+                </a>
+                
+                <a href="#" class="category-card" data-category="houseSale">
+                    <div class="category-icon">
+                        <i class="fas fa-home"></i>
+                    </div>
+                    <div class="category-name">House Sale</div>
+                </a>
+                
+                <a href="#" class="category-card" data-category="electrician">
+                    <div class="category-icon">
+                        <i class="fas fa-bolt"></i>
+                    </div>
+                    <div class="category-name">Electrician Work</div>
+                </a>
+                
+                <a href="#" class="category-card" data-category="cleaning">
+                    <div class="category-icon">
+                        <i class="fas fa-broom"></i>
+                    </div>
+                    <div class="category-name">House Cleaning</div>
+                </a>
+                
+                <a href="#" class="category-card" data-category="electricItemSale">
+                    <div class="category-icon">
+                        <i class="fas fa-plug"></i>
+                    </div>
+                    <div class="category-name">Electric Item Sale</div>
+                </a>
+
+                <!-- New Categories -->
+                <a href="#" class="category-card" data-category="mobilesElectronics">
+                    <div class="category-icon">
+                        <i class="fas fa-mobile-alt"></i>
+                    </div>
+                    <div class="category-name">Mobiles & Electronics</div>
+                </a>
+                
+                <a href="#" class="category-card" data-category="buyVehicle">
+                    <div class="category-icon">
+                        <i class="fas fa-car"></i>
+                    </div>
+                    <div class="category-name">Buy Vehicle</div>
+                </a>
+                
+                <a href="#" class="category-card" data-category="homeGarden">
+                    <div class="category-icon">
+                        <i class="fas fa-home"></i>
+                    </div>
+                    <div class="category-name">Home & Garden</div>
+                </a>
+                
+                <a href="#" class="category-card" data-category="businessIndustry">
+                    <div class="category-icon">
+                        <i class="fas fa-briefcase"></i>
+                    </div>
+                    <div class="category-name">Business & Industry</div>
+                </a>
+                
+                <a href="#" class="category-card" data-category="education">
+                    <div class="category-icon">
+                        <i class="fas fa-graduation-cap"></i>
+                    </div>
+                    <div class="category-name">Education</div>
+                </a>
+                
+                <a href="#" class="category-card" data-category="workOverseas">
+                    <div class="category-icon">
+                        <i class="fas fa-plane"></i>
+                    </div>
+                    <div class="category-name">Work Overseas</div>
+                </a>
+                
+                <a href="#" class="category-card" data-category="essentialsOther">
+                    <div class="category-icon">
+                        <i class="fas fa-shopping-basket"></i>
+                    </div>
+                    <div class="category-name">Essentials & Other</div>
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Category Listings Container -->
+    <div id="category-listings-container">
+        <!-- Category listings sections will be dynamically generated here -->
+    </div>
+
+    <!-- Featured Listings -->
+    <section class="featured-listings">
+        <div class="container">
+            <div class="listings-header">
+                <h2 class="section-title">Featured Listings</h2>
+                <a href="#" class="view-all">View All <i class="fas fa-arrow-right"></i></a>
+            </div>
+            <div class="listings-grid" id="featured-grid">
+                <!-- Featured listings will be dynamically added here -->
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-column">
+                    <h3>About ApeRatnapura</h3>
+                    <ul class="footer-links">
+                        <li><a href="#">About Us</a></li>
+                        <li><a href="#">Careers</a></li>
+                        <li><a href="#">Contact Us</a></li>
+                        <li><a href="#">Privacy Policy</a></li>
+                        <li><a href="#">Terms of Service</a></li>
+                    </ul>
+                </div>
+                <div class="footer-column">
+                    <h3>Help & Support</h3>
+                    <ul class="footer-links">
+                        <li><a href="#">Help Center</a></li>
+                        <li><a href="#">Community Guidelines</a></li>
+                        <li><a href="#">Safety Tips</a></li>
+                        <li><a href="#">FAQs</a></li>
+                    </ul>
+                </div>
+                <div class="footer-column">
+                    <h3>Popular Categories</h3>
+                    <ul class="footer-links">
+                        <li><a href="#" class="category-link" data-category="cakeShops">Cake Shops</a></li>
+                        <li><a href="#" class="category-link" data-category="restaurant">Restaurants</a></li>
+                        <li><a href="#" class="category-link" data-category="houseSale">Property Sale</a></li>
+                        <li><a href="#" class="category-link" data-category="vehicleRental">Vehicle Rental</a></li>
+                        <li><a href="#" class="category-link" data-category="construction">Construction</a></li>
+                        <li><a href="#" class="category-link" data-category="mobilesElectronics">Mobiles & Electronics</a></li>
+                        <li><a href="#" class="category-link" data-category="homeGarden">Home & Garden</a></li>
+                    </ul>
+                </div>
+                <div class="footer-column">
+                    <h3>Connect With Us</h3>
+                    <ul class="footer-links">
+                        <li><a href="#"><i class="fas fa-phone"></i> +94 71 547 1234</a></li>
+                        <li><a href="#"><i class="fas fa-envelope"></i> aperatnapura@gmail.com</a></li>
+                        <li><a href="#"><i class="fas fa-map-marker-alt"></i> Ratnapura, Sri Lanka</a></li>
+                    </ul>
+                    <div class="social-links">
+                        <a href="#"><i class="fab fa-facebook-f"></i></a>
+                        <a href="#"><i class="fab fa-twitter"></i></a>
+                        <a href="#"><i class="fab fa-instagram"></i></a>
+                        <a href="#"><i class="fab fa-youtube"></i></a>
+                    </div>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2025 ApeRatnapura. All rights reserved. Made By InnovaX.</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Sell Item Modal -->
+    <div class="modal" id="sellItemModal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2>Sell Your Item</h2>
+                <button class="close-modal">&times;</button>
+            </div>
+            <div class="modal-body">
+                <form id="sellItemForm">
+                    <div class="form-group">
+                        <label for="itemName">Item Name *</label>
+                        <input type="text" id="itemName" class="form-control" placeholder="Enter item name" required>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="itemCategory">Category *</label>
+                        <select id="itemCategory" class="form-control" required>
+                            <option value="">Select a category</option>
+                            <option value="cakeShops">Cake Shops</option>
+                            <option value="restaurant">Restaurant</option>
+                            <option value="hotel">Hotel</option>
+                            <option value="construction">Construction</option>
+                            <option value="vehicleRental">Vehicle Rental</option>
+                            <option value="landSale">Land Sale</option>
+                            <option value="houseSale">House Sale</option>
+                            <option value="electrician">Electrician Work</option>
+                            <option value="cleaning">House Cleaning</option>
+                            <option value="electricItemSale">Electric Item Sale</option>
+                            <option value="mobilesElectronics">Mobiles & Electronics</option>
+                            <option value="buyVehicle">Buy Vehicle</option>
+                            <option value="homeGarden">Home & Garden</option>
+                            <option value="businessIndustry">Business & Industry</option>
+                            <option value="education">Education</option>
+                            <option value="workOverseas">Work Overseas</option>
+                            <option value="essentialsOther">Essentials & Other</option>
+                        </select>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="itemPrice">Price (Rs) *</label>
+                        <input type="number" id="itemPrice" class="form-control" placeholder="Enter price in rupees" required>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="itemLocation">Location *</label>
+                        <input type="text" id="itemLocation" class="form-control" placeholder="Enter location in Ratnapura" required>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="itemDescription">Description *</label>
+                        <textarea id="itemDescription" class="form-control" placeholder="Describe your item in detail" required></textarea>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label>Upload Photos</label>
+                        <div class="upload-area" id="uploadArea">
+                            <i class="fas fa-cloud-upload-alt"></i>
+                            <p>Click to upload or drag and drop</p>
+                            <p>PNG, JPG, JPEG up to <strong>5MB</strong> per image</p>
+                            <p style="font-size: 12px; margin-top: 5px; color: #888;">Maximum file size: 5MB (5,242,880 bytes)</p>
+                            <p style="font-size: 12px; margin-top: 5px; color: var(--primary); font-weight: 600;">
+                                Shop card image section: <strong>280×180px</strong> (recommended minimum)
+                            </p>
+                            <p style="font-size: 12px; margin-top: 5px; color: #888;">Image dimensions (width × height) will be shown after upload</p>
+                            <input type="file" id="fileInput" multiple accept="image/*">
+                        </div>
+                        <div class="preview-container" id="previewContainer"></div>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label>Tags</label>
+                        <div class="tags-container" id="tagsContainer">
+                            <input type="text" class="tag-input" id="tagInput" placeholder="Add tags (press Enter)">
+                        </div>
+                    </div>
+                    
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="phoneNumber">Phone Number *</label>
+                            <input type="tel" id="phoneNumber" class="form-control" placeholder="+94 71 123 4567" required>
+                        </div>
+                        
+                        <div class="form-group">
+                            <label for="whatsappLink">WhatsApp Link</label>
+                            <input type="url" id="whatsappLink" class="form-control" placeholder="https://wa.me/94711234567">
+                        </div>
+                    </div>
+                </form>
+            </div>
+            <div class="modal-footer">
+                <button type="button" class="btn-cancel">Cancel</button>
+                <button type="button" class="btn-submit" id="submitItemBtn">Submit Listing</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Login Required Modal -->
+    <div class="login-required-modal" id="loginRequiredModal">
+        <div class="login-required-content">
+            <i class="fas fa-user-lock"></i>
+            <h2>Login Required</h2>
+            <p>You need to be logged in to sell items on ApeRatnapura. Please log in or create an account to continue.</p>
+            <div class="login-required-buttons">
+                <a href="login.html" class="btn btn-primary">Log In</a>
+                <a href="register.html" class="btn btn-secondary">Create Account</a>
+                <button class="btn btn-cancel" id="closeLoginRequired">Cancel</button>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // User authentication state management
+        let currentUser = null;
+        
+        // Data storage for listings by category
+        let listingsByCategory = {
+            cakeShops: [],
+            restaurant: [],
+            hotel: [],
+            construction: [],
+            vehicleRental: [],
+            landSale: [],
+            houseSale: [],
+            electrician: [],
+            cleaning: [],
+            electricItemSale: [],
+            mobilesElectronics: [],
+            buyVehicle: [],
+            homeGarden: [],
+            businessIndustry: [],
+            education: [],
+            workOverseas: [],
+            essentialsOther: []
+        };
+
+        // Category display names
+        const categoryDisplayNames = {
+            cakeShops: "Cake Shops",
+            restaurant: "Restaurants",
+            hotel: "Hotels",
+            construction: "Construction",
+            vehicleRental: "Vehicle Rental",
+            landSale: "Land Sale",
+            houseSale: "House Sale",
+            electrician: "Electrician Work",
+            cleaning: "House Cleaning",
+            electricItemSale: "Electric Item Sale",
+            mobilesElectronics: "Mobiles & Electronics",
+            buyVehicle: "Buy Vehicle",
+            homeGarden: "Home & Garden",
+            businessIndustry: "Business & Industry",
+            education: "Education",
+            workOverseas: "Work Overseas",
+            essentialsOther: "Essentials & Other"
+        };
+
+        // Check if user is logged in on page load
+        document.addEventListener('DOMContentLoaded', function() {
+            checkAuthStatus();
+            
+            // Initialize dropdown functionality
+            initializeDropdowns();
+            
+            // Initialize user dropdown
+            initializeUserDropdown();
+            
+            // Initialize search functionality
+            initializeSearch();
+            
+            // Initialize sell item modal
+            initializeSellItemModal();
+            
+            // Initialize login required modal
+            initializeLoginRequiredModal();
+            
+            // Create category listing sections
+            createCategoryListingSections();
+            
+            // Initialize category navigation
+            initializeCategoryNavigation();
+            
+            // Load listings from database
+            loadListingsFromDatabase();
+        });
+
+        // Create category listing sections dynamically
+        function createCategoryListingSections() {
+            const container = document.getElementById('category-listings-container');
+            
+            for (const category in listingsByCategory) {
+                const section = document.createElement('section');
+                section.className = 'category-listings';
+                section.id = `${category}-listings`;
+                section.innerHTML = `
+                    <div class="container">
+                        <div class="category-listings-header">
+                            <h2 class="section-title">${categoryDisplayNames[category]}</h2>
+                            <a href="#" class="back-to-categories"><i class="fas fa-arrow-left"></i> Back to Categories</a>
+                        </div>
+                        <div class="listings-grid" id="${category}-grid">
+                            <div class="loading">
+                                <i class="fas fa-spinner fa-spin"></i>
+                                <p>Loading ${categoryDisplayNames[category]}...</p>
+                            </div>
+                        </div>
+                    </div>
+                `;
+                container.appendChild(section);
+            }
+        }
+
+        // Load listings from database
+        async function loadListingsFromDatabase() {
+            try {
+                // Show loading state for all categories
+                for (const category in listingsByCategory) {
+                    const gridElement = document.getElementById(`${category}-grid`);
+                    if (gridElement) {
+                        gridElement.innerHTML = `
+                            <div class="loading">
+                                <i class="fas fa-spinner fa-spin"></i>
+                                <p>Loading ${categoryDisplayNames[category]}...</p>
+                            </div>
+                        `;
+                    }
+                }
+
+                // Show loading for featured listings
+                const featuredGrid = document.getElementById('featured-grid');
+                if (featuredGrid) {
+                    featuredGrid.innerHTML = `
+                        <div class="loading">
+                            <i class="fas fa-spinner fa-spin"></i>
+                            <p>Loading featured listings...</p>
+                        </div>
+                    `;
+                }
+
+                // Fetch listings from your backend API
+                const response = await fetch('/api/listings', {
+                    credentials: 'include'
+                });
+                
+                if (response.ok) {
+                    const data = await response.json();
+                    const listings = data.listings || [];
+                    
+                    // Reset categories
+                    for (const category in listingsByCategory) {
+                        listingsByCategory[category] = [];
+                    }
+                    
+                    // Populate listings by category - ONLY APPROVED (active) LISTINGS
+                    // Filter to ensure only active listings are shown (double safety check)
+                    listings.forEach(listing => {
+                        // Only add listings that are active (approved by admin)
+                        if (listing.status === 'active' && listingsByCategory[listing.category]) {
+                            listingsByCategory[listing.category].push(listing);
+                        }
+                    });
+                    
+                    updateAllCategoryListings();
+                    updateFeaturedListings();
+                } else {
+                    console.error('Failed to load listings from database');
+                    showErrorInAllCategories();
+                }
+            } catch (error) {
+                console.error('Error loading listings:', error);
+                showErrorInAllCategories();
+            }
+        }
+
+        // Show error message in all categories
+        function showErrorInAllCategories() {
+            for (const category in listingsByCategory) {
+                const gridElement = document.getElementById(`${category}-grid`);
+                if (gridElement) {
+                    gridElement.innerHTML = `
+                        <div class="error-message">
+                            <i class="fas fa-exclamation-triangle"></i>
+                            <h3>Error Loading Listings</h3>
+                            <p>Failed to load listings. Please try again later.</p>
+                            <button class="retry-button" onclick="loadListingsFromDatabase()">Retry</button>
+                        </div>
+                    `;
+                }
+            }
+            
+            const featuredGrid = document.getElementById('featured-grid');
+            if (featuredGrid) {
+                featuredGrid.innerHTML = `
+                    <div class="error-message">
+                        <i class="fas fa-exclamation-triangle"></i>
+                        <h3>Error Loading Featured Listings</h3>
+                        <p>Failed to load featured listings. Please try again later.</p>
+                        <button class="retry-button" onclick="loadListingsFromDatabase()">Retry</button>
+                    </div>
+                `;
+            }
+        }
+
+        // Update all category listings in the UI
+        function updateAllCategoryListings() {
+            for (const category in listingsByCategory) {
+                updateCategoryListings(category);
+            }
+        }
+
+        // Format phone numbers for WhatsApp links
+        function formatPhoneForWhatsapp(phoneNumber) {
+            if (!phoneNumber) return '';
+            const digits = phoneNumber.replace(/\D/g, '');
+            if (!digits) return '';
+            if (digits.startsWith('94')) return digits;
+            if (digits.startsWith('0') && digits.length >= 9) {
+                return `94${digits.slice(1)}`;
+            }
+            return digits;
+        }
+
+        // Update specific category listings in the UI
+        function updateCategoryListings(category) {
+            const gridElement = document.getElementById(`${category}-grid`);
+            if (!gridElement) return;
+            
+            gridElement.innerHTML = '';
+            
+            if (listingsByCategory[category].length === 0) {
+                gridElement.innerHTML = `
+                    <div id="searchMessage">
+                        <i class="fas fa-search" style="font-size: 48px; margin-bottom: 20px; opacity: 0.5;"></i>
+                        <h3>No listings found in this category</h3>
+                        <p>Be the first to add a listing!</p>
+                    </div>
+                `;
+                return;
+            }
+            
+            listingsByCategory[category].forEach(listing => {
+                const listingCard = document.createElement('div');
+                listingCard.className = 'listing-card';
+                const whatsappNumber = formatPhoneForWhatsapp(listing.phone_number);
+                const whatsappLink = whatsappNumber ? `https://api.whatsapp.com/send?phone=${whatsappNumber}` : '';
+                listingCard.innerHTML = `
+                    <div class="listing-image">
+                        ${listing.image_url ? 
+                            `<img src="${listing.image_url}" alt="${listing.title}" style="width:100%;height:100%;object-fit:cover;">` : 
+                            `<i class="fas fa-${getCategoryIcon(listing.category)}"></i>`
+                        }
+                    </div>
+                    <div class="listing-details">
+                        <div class="listing-title">${listing.title}</div>
+                        <div class="listing-location">
+                            <i class="fas fa-map-marker-alt"></i> ${listing.location}
+                        </div>
+                        <div class="listing-description" style="margin-top: 10px; font-size: 14px; color: #666;">
+                            ${listing.description}
+                        </div>
+                        ${listing.tags ? 
+                            `<div class="tags-container" style="margin-top: 10px;">
+                                ${listing.tags.split(',').map(tag => `<span class="tag">${tag}</span>`).join('')}
+                            </div>` : ''
+                        }
+                        ${whatsappLink ? 
+                            `<a class="listing-contact" href="${whatsappLink}" target="_blank" rel="noopener noreferrer" style="display:inline-flex;align-items:center;gap:8px;margin-top:10px;font-size:14px;color:#666;text-decoration:none;">
+                                <i class="fas fa-phone"></i> ${listing.phone_number}
+                            </a>` : ''
+                        }
+                    </div>
+                `;
+                gridElement.appendChild(listingCard);
+            });
+        }
+
+        // Update featured listings
+        function updateFeaturedListings() {
+            const featuredGrid = document.getElementById('featured-grid');
+            if (!featuredGrid) return;
+            
+            featuredGrid.innerHTML = '';
+            
+            // Get some random listings from different categories to feature
+            const featuredListings = [];
+            const categories = Object.keys(listingsByCategory);
+            
+            // Get up to 4 listings from different categories
+            for (let i = 0; i < Math.min(4, categories.length); i++) {
+                const category = categories[i];
+                if (listingsByCategory[category].length > 0) {
+                    // Get a random listing from this category
+                    const randomIndex = Math.floor(Math.random() * listingsByCategory[category].length);
+                    featuredListings.push(listingsByCategory[category][randomIndex]);
+                }
+            }
+            
+            if (featuredListings.length === 0) {
+                featuredGrid.innerHTML = `
+                    <div id="searchMessage">
+                        <i class="fas fa-search" style="font-size: 48px; margin-bottom: 20px; opacity: 0.5;"></i>
+                        <h3>No featured listings available</h3>
+                        <p>Check back later for new listings!</p>
+                    </div>
+                `;
+                return;
+            }
+            
+            featuredListings.forEach(listing => {
+                const listingCard = document.createElement('div');
+                listingCard.className = 'listing-card';
+                listingCard.innerHTML = `
+                    <div class="listing-image">
+                        ${listing.image_url ? 
+                            `<img src="${listing.image_url}" alt="${listing.title}" style="width:100%;height:100%;object-fit:cover;">` : 
+                            `<i class="fas fa-${getCategoryIcon(listing.category)}"></i>`
+                        }
+                    </div>
+                    <div class="listing-details">
+                        <div class="listing-title">${listing.title}</div>
+                        <div class="listing-location">
+                            <i class="fas fa-map-marker-alt"></i> ${listing.location}
+                        </div>
+                        <div class="listing-description" style="margin-top: 10px; font-size: 14px; color: #666;">
+                            ${listing.description}
+                        </div>
+                    </div>
+                `;
+                featuredGrid.appendChild(listingCard);
+            });
+        }
+
+        // Get appropriate icon for category
+        function getCategoryIcon(category) {
+            const iconMap = {
+                cakeShops: 'birthday-cake',
+                restaurant: 'utensils',
+                hotel: 'hotel',
+                construction: 'hard-hat',
+                vehicleRental: 'car-side',
+                landSale: 'map-marked-alt',
+                houseSale: 'home',
+                electrician: 'bolt',
+                cleaning: 'broom',
+                electricItemSale: 'plug',
+                mobilesElectronics: 'mobile-alt',
+                buyVehicle: 'car',
+                homeGarden: 'home',
+                businessIndustry: 'briefcase',
+                education: 'graduation-cap',
+                workOverseas: 'plane',
+                essentialsOther: 'shopping-basket'
+            };
+            
+            return iconMap[category] || 'tag';
+        }
+
+        // Initialize category navigation
+        function initializeCategoryNavigation() {
+            // Category cards
+            const categoryCards = document.querySelectorAll('.category-card');
+            categoryCards.forEach(card => {
+                card.addEventListener('click', function(e) {
+                    e.preventDefault();
+                    const category = this.getAttribute('data-category');
+                    showCategoryListings(category);
+                });
+            });
+            
+            // Category links in dropdowns and footer
+            const categoryLinks = document.querySelectorAll('.category-link');
+            categoryLinks.forEach(link => {
+                link.addEventListener('click', function(e) {
+                    e.preventDefault();
+                    const category = this.getAttribute('data-category');
+                    showCategoryListings(category);
+                });
+            });
+            
+            // Back to categories buttons
+            const backButtons = document.querySelectorAll('.back-to-categories');
+            backButtons.forEach(button => {
+                button.addEventListener('click', function(e) {
+                    e.preventDefault();
+                    hideAllCategoryListings();
+                    document.getElementById('categories').scrollIntoView({ behavior: 'smooth' });
+                });
+            });
+            
+            // Home link
+            const homeLink = document.querySelector('.home-link');
+            homeLink.addEventListener('click', function(e) {
+                e.preventDefault();
+                hideAllCategoryListings();
+                document.getElementById('categories').scrollIntoView({ behavior: 'smooth' });
+            });
+        }
+
+        // Show listings for a specific category
+        function showCategoryListings(category) {
+            // Hide all category listings
+            hideAllCategoryListings();
+            
+            // Hide main sections
+            document.querySelector('.categories').style.display = 'none';
+            document.querySelector('.featured-listings').style.display = 'none';
+            
+            // Show the selected category listings
+            const categorySection = document.getElementById(`${category}-listings`);
+            if (categorySection) {
+                categorySection.classList.add('active');
+                updateCategoryListings(category);
+            }
+            
+            // Scroll to the category listings
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+
+        // Hide all category listings
+        function hideAllCategoryListings() {
+            const categorySections = document.querySelectorAll('.category-listings');
+            categorySections.forEach(section => {
+                section.classList.remove('active');
+            });
+            
+            // Show main sections
+            document.querySelector('.categories').style.display = 'block';
+            document.querySelector('.featured-listings').style.display = 'block';
+        }
+
+        // Check authentication status
+        async function checkAuthStatus() {
+            try {
+                const response = await fetch('/api/auth/status', {
+                    credentials: 'include'
+                });
+                
+                if (response.ok) {
+                    const data = await response.json();
+                    if (data.authenticated) {
+                        currentUser = data.user;
+                        updateUIForLoggedInUser();
+                    } else {
+                        updateUIForLoggedOutUser();
+                    }
+                } else {
+                    updateUIForLoggedOutUser();
+                }
+            } catch (error) {
+                console.error('Error checking auth status:', error);
+                updateUIForLoggedOutUser();
+            }
+        }
+
+        // Update UI for logged in user
+        function updateUIForLoggedInUser() {
+            document.body.classList.remove('user-logged-out');
+            document.body.classList.add('user-logged-in');
+            
+            // Update user info
+            document.getElementById('userName').textContent = currentUser.name;
+            document.getElementById('userAvatar').textContent = currentUser.name.charAt(0).toUpperCase();
+            
+            // Show Admin Panel button only for admin user
+            if (currentUser.email === 'aperatnapura@gmail.com') {
+                document.getElementById('adminPanelBtn').style.display = 'flex';
+            }
+            
+            console.log('User logged in:', currentUser.name);
+        }
+
+        // Update UI for logged out user
+        function updateUIForLoggedOutUser() {
+            document.body.classList.remove('user-logged-in');
+            document.body.classList.add('user-logged-out');
+            currentUser = null;
+            
+            // Hide Admin Panel button
+            document.getElementById('adminPanelBtn').style.display = 'none';
+        }
+
+        // Initialize dropdown functionality
+        function initializeDropdowns() {
+            const dropdownTriggers = document.querySelectorAll('.dropdown-trigger');
+            const overlay = document.getElementById('overlay');
+            let activeDropdown = null;
+            
+            dropdownTriggers.forEach(trigger => {
+                trigger.addEventListener('click', function(e) {
+                    e.preventDefault();
+                    e.stopPropagation();
+                    
+                    const targetId = this.getAttribute('data-target');
+                    const targetDropdown = document.getElementById(targetId);
+                    
+                    if (activeDropdown && activeDropdown !== targetDropdown) {
+                        activeDropdown.classList.remove('active');
+                    }
+                    
+                    targetDropdown.classList.toggle('active');
+                    
+                    if (targetDropdown.classList.contains('active')) {
+                        activeDropdown = targetDropdown;
+                        overlay.style.display = 'block';
+                    } else {
+                        activeDropdown = null;
+                        overlay.style.display = 'none';
+                    }
+                });
+            });
+            
+            overlay.addEventListener('click', function() {
+                if (activeDropdown) {
+                    activeDropdown.classList.remove('active');
+                    activeDropdown = null;
+                    this.style.display = 'none';
+                }
+            });
+            
+            document.addEventListener('click', function(e) {
+                if (activeDropdown && !activeDropdown.contains(e.target) && 
+                    !e.target.classList.contains('dropdown-trigger')) {
+                    activeDropdown.classList.remove('active');
+                    activeDropdown = null;
+                    overlay.style.display = 'none';
+                }
+            });
+        }
+
+        // Initialize user dropdown
+        function initializeUserDropdown() {
+            const userInfo = document.getElementById('userInfo');
+            const userDropdown = document.getElementById('userDropdown');
+            const logoutBtn = document.getElementById('logoutBtn');
+            const adminPanelBtn = document.getElementById('adminPanelBtn');
+            let userDropdownActive = false;
+
+            userInfo.addEventListener('click', function(e) {
+                e.stopPropagation();
+                userDropdown.classList.toggle('active');
+                userDropdownActive = userDropdown.classList.contains('active');
+            });
+
+            // Close user dropdown when clicking elsewhere
+            document.addEventListener('click', function() {
+                if (userDropdownActive) {
+                    userDropdown.classList.remove('active');
+                    userDropdownActive = false;
+                }
+            });
+
+            // Admin Panel button click handler
+            adminPanelBtn.addEventListener('click', function(e) {
+                e.preventDefault();
+                window.location.href = 'admin.html';
+            });
+
+            // Logout functionality
+            logoutBtn.addEventListener('click', async function(e) {
+                e.preventDefault();
+                
+                try {
+                    const response = await fetch('/api/logout', {
+                        method: 'POST',
+                        credentials: 'include'
+                    });
+                    
+                    if (response.ok) {
+                        updateUIForLoggedOutUser();
+                        window.location.href = '/';
+                    } else {
+                        alert('Logout failed. Please try again.');
+                    }
+                } catch (error) {
+                    console.error('Logout error:', error);
+                    alert('Logout failed. Please try again.');
+                }
+            });
+        }
+
+        // Initialize search functionality
+        function initializeSearch() {
+            const searchInput = document.querySelector('.search-bar input');
+            const searchButton = document.querySelector('.search-bar button');
+            
+            // Search when button is clicked
+            searchButton.addEventListener('click', function() {
+                performSearch();
+            });
+            
+            // Search when Enter key is pressed
+            searchInput.addEventListener('keypress', function(e) {
+                if (e.key === 'Enter') {
+                    performSearch();
+                }
+            });
+            
+            // Function to perform the search
+            function performSearch() {
+                const searchTerm = searchInput.value.trim().toLowerCase();
+                
+                if (searchTerm !== '') {
+                    // Search in all listings across categories
+                    searchAllListings(searchTerm);
+                } else {
+                    // If search is empty, show all content normally
+                    showAllContent();
+                }
+            }
+            
+            function searchAllListings(searchTerm) {
+                // First, hide all category listings and show search results
+                hideAllCategoryListings();
+                
+                // Create a search results section
+                const searchResultsSection = document.createElement('section');
+                searchResultsSection.className = 'category-listings active';
+                searchResultsSection.id = 'search-results';
+                searchResultsSection.innerHTML = `
+                    <div class="container">
+                        <div class="category-listings-header">
+                            <h2 class="section-title">Search Results for "${searchTerm}"</h2>
+                            <a href="#" class="back-to-categories"><i class="fas fa-arrow-left"></i> Back to Categories</a>
+                        </div>
+                        <div class="listings-grid" id="search-results-grid">
+                            <div class="loading">
+                                <i class="fas fa-search"></i>
+                                <p>Searching listings...</p>
+                            </div>
+                        </div>
+                    </div>
+                `;
+                
+                // Add to the page
+                document.getElementById('category-listings-container').appendChild(searchResultsSection);
+                
+                // Hide main sections
+                document.querySelector('.categories').style.display = 'none';
+                document.querySelector('.featured-listings').style.display = 'none';
+                
+                // Perform the search
+                let hasMatches = false;
+                const searchResultsGrid = document.getElementById('search-results-grid');
+                searchResultsGrid.innerHTML = '';
+                
+                // Search through all categories - ONLY APPROVED (active) LISTINGS
+                for (const category in listingsByCategory) {
+                    listingsByCategory[category].forEach(listing => {
+                        // Only search through approved (active) listings
+                        if (listing.status !== 'active') {
+                            return; // Skip pending, rejected, or inactive listings
+                        }
+                        
+                        const title = listing.title.toLowerCase();
+                        const location = listing.location.toLowerCase();
+                        const description = listing.description.toLowerCase();
+                        const tags = listing.tags ? listing.tags.toLowerCase() : '';
+                        
+                        if (title.includes(searchTerm) || location.includes(searchTerm) || 
+                            description.includes(searchTerm) || tags.includes(searchTerm)) {
+                            
+                            hasMatches = true;
+                            const listingCard = document.createElement('div');
+                            listingCard.className = 'listing-card';
+                            listingCard.innerHTML = `
+                                <div class="listing-image">
+                                    ${listing.image_url ? 
+                                        `<img src="${listing.image_url}" alt="${listing.title}" style="width:100%;height:100%;object-fit:cover;">` : 
+                                        `<i class="fas fa-${getCategoryIcon(listing.category)}"></i>`
+                                    }
+                                </div>
+                                <div class="listing-details">
+                                    <div class="listing-title">${listing.title}</div>
+                                    <div class="listing-location">
+                                        <i class="fas fa-map-marker-alt"></i> ${listing.location}
+                                    </div>
+                                    <div class="listing-category" style="margin-top: 5px; font-size: 12px; color: var(--primary);">
+                                        <i class="fas fa-tag"></i> ${categoryDisplayNames[listing.category]}
+                                    </div>
+                                    <div class="listing-description" style="margin-top: 10px; font-size: 14px; color: #666;">
+                                        ${listing.description}
+                                    </div>
+                                </div>
+                            `;
+                            searchResultsGrid.appendChild(listingCard);
+                        }
+                    });
+                }
+                
+                // Show message if no matches found
+                if (!hasMatches) {
+                    searchResultsGrid.innerHTML = `
+                        <div id="searchMessage">
+                            <i class="fas fa-search" style="font-size: 48px; margin-bottom: 20px; opacity: 0.5;"></i>
+                            <h3>No listings found for "${searchTerm}"</h3>
+                            <p>Try different keywords or browse categories</p>
+                        </div>
+                    `;
+                }
+                
+                // Add event listener to the back button
+                document.querySelector('#search-results .back-to-categories').addEventListener('click', function(e) {
+                    e.preventDefault();
+                    document.getElementById('search-results').remove();
+                    showAllContent();
+                });
+            }
+            
+            function showAllContent() {
+                // Show all main sections
+                document.querySelector('.categories').style.display = 'block';
+                document.querySelector('.featured-listings').style.display = 'block';
+                
+                // Remove search results if exists
+                const searchResults = document.getElementById('search-results');
+                if (searchResults) {
+                    searchResults.remove();
+                }
+            }
+            
+            // Clear search when input is cleared
+            searchInput.addEventListener('input', function() {
+                if (this.value.trim() === '') {
+                    showAllContent();
+                }
+            });
+        }
+
+        // Initialize sell item modal
+        function initializeSellItemModal() {
+            const sellItemBtn = document.getElementById('sellItemBtn');
+            const modal = document.getElementById('sellItemModal');
+            const closeModal = document.querySelector('.close-modal');
+            const cancelBtn = document.querySelector('.btn-cancel');
+            const submitBtn = document.getElementById('submitItemBtn');
+            const uploadArea = document.getElementById('uploadArea');
+            const fileInput = document.getElementById('fileInput');
+            const previewContainer = document.getElementById('previewContainer');
+            const tagInput = document.getElementById('tagInput');
+            const tagsContainer = document.getElementById('tagsContainer');
+            
+            let uploadedImages = [];
+            let tags = [];
+            
+            // Open modal when "Sell Your Item" is clicked
+            sellItemBtn.addEventListener('click', function(e) {
+                e.preventDefault();
+                
+                // Check if user is logged in
+                if (!currentUser) {
+                    // Show login required modal
+                    document.getElementById('loginRequiredModal').style.display = 'block';
+                    document.body.style.overflow = 'hidden';
+                    return;
+                }
+                
+                // If user is logged in, show the sell item modal
+                modal.style.display = 'block';
+                document.body.style.overflow = 'hidden'; // Prevent scrolling
+            });
+            
+            // Close modal when X is clicked
+            closeModal.addEventListener('click', function() {
+                modal.style.display = 'none';
+                document.body.style.overflow = 'auto'; // Re-enable scrolling
+            });
+            
+            // Close modal when cancel button is clicked
+            cancelBtn.addEventListener('click', function() {
+                modal.style.display = 'none';
+                document.body.style.overflow = 'auto'; // Re-enable scrolling
+            });
+            
+            // Close modal when clicking outside the modal
+            window.addEventListener('click', function(e) {
+                if (e.target === modal) {
+                    modal.style.display = 'none';
+                    document.body.style.overflow = 'auto'; // Re-enable scrolling
+                }
+            });
+            
+            // Handle file upload
+            uploadArea.addEventListener('click', function() {
+                fileInput.click();
+            });
+            
+            uploadArea.addEventListener('dragover', function(e) {
+                e.preventDefault();
+                uploadArea.style.borderColor = 'var(--primary)';
+                uploadArea.style.background = '#f0f7ff';
+            });
+            
+            uploadArea.addEventListener('dragleave', function() {
+                uploadArea.style.borderColor = '#ddd';
+                uploadArea.style.background = '#f9f9f9';
+            });
+            
+            uploadArea.addEventListener('drop', function(e) {
+                e.preventDefault();
+                uploadArea.style.borderColor = '#ddd';
+                uploadArea.style.background = '#f9f9f9';
+                
+                const files = e.dataTransfer.files;
+                handleFiles(files);
+            });
+            
+            fileInput.addEventListener('change', function() {
+                handleFiles(this.files);
+            });
+            
+            // Maximum file size: 5MB
+            const MAX_FILE_SIZE = 5 * 1024 * 1024; // 5MB in bytes
+            
+            // Shop card image section dimensions
+            const SHOP_CARD_IMAGE_WIDTH = 280;
+            const SHOP_CARD_IMAGE_HEIGHT = 180;
+            const DIMENSION_TOLERANCE = 50; // Allow 50px tolerance
+            
+            function formatFileSize(bytes) {
+                if (bytes === 0) return '0 Bytes';
+                const k = 1024;
+                const sizes = ['Bytes', 'KB', 'MB', 'GB'];
+                const i = Math.floor(Math.log(bytes) / Math.log(k));
+                return Math.round(bytes / Math.pow(k, i) * 100) / 100 + ' ' + sizes[i];
+            }
+            
+            function checkDimensionsMatch(width, height) {
+                // Check if dimensions are close to recommended size (280×180px)
+                const widthMatch = Math.abs(width - SHOP_CARD_IMAGE_WIDTH) <= DIMENSION_TOLERANCE;
+                const heightMatch = Math.abs(height - SHOP_CARD_IMAGE_HEIGHT) <= DIMENSION_TOLERANCE;
+                // Also check aspect ratio (approximately 16:9 or 1.56:1)
+                const aspectRatio = width / height;
+                const recommendedRatio = SHOP_CARD_IMAGE_WIDTH / SHOP_CARD_IMAGE_HEIGHT; // ~1.56
+                const ratioMatch = Math.abs(aspectRatio - recommendedRatio) < 0.2;
+                
+                return widthMatch && heightMatch && ratioMatch;
+            }
+            
+            function handleFiles(files) {
+                for (let i = 0; i < files.length; i++) {
+                    const file = files[i];
+                    
+                    // Check if file is an image
+                    if (!file.type.startsWith('image/')) {
+                        alert(`"${file.name}" is not a valid image file. Please upload PNG, JPG, or JPEG files.`);
+                        continue;
+                    }
+                    
+                    // Check file size
+                    if (file.size > MAX_FILE_SIZE) {
+                        alert(`"${file.name}" is too large (${formatFileSize(file.size)}). Maximum file size is 5MB.`);
+                        continue;
+                    }
+                    
+                    const reader = new FileReader();
+                    reader.onload = function(e) {
+                        const imageUrl = e.target.result;
+                        
+                        // Create an image object to get dimensions
+                        const img = new Image();
+                        img.onload = function() {
+                            const width = img.naturalWidth;
+                            const height = img.naturalHeight;
+                            const matchesDimensions = checkDimensionsMatch(width, height);
+                            
+                            uploadedImages.push({
+                                name: file.name,
+                                url: imageUrl,
+                                size: file.size,
+                                sizeFormatted: formatFileSize(file.size),
+                                width: width,
+                                height: height,
+                                matchesRecommendedDimensions: matchesDimensions
+                            });
+                            
+                            // Show warning if dimensions don't match
+                            if (!matchesDimensions) {
+                                console.warn(`Image "${file.name}" dimensions (${width}×${height}px) don't match recommended shop card size (280×180px)`);
+                            }
+                            
+                            updatePreview();
+                        };
+                        img.onerror = function() {
+                            alert(`Failed to load image: ${file.name}`);
+                        };
+                        img.src = imageUrl;
+                    };
+                    reader.readAsDataURL(file);
+                }
+            }
+            
+            function updatePreview() {
+                previewContainer.innerHTML = '';
+                
+                // Remove existing total size info if any
+                const existingTotalInfo = previewContainer.parentElement.querySelector('.total-size-info');
+                if (existingTotalInfo) {
+                    existingTotalInfo.remove();
+                }
+                
+                if (uploadedImages.length === 0) {
+                    return;
+                }
+                
+                // Calculate total size
+                let totalSize = 0;
+                uploadedImages.forEach(img => {
+                    totalSize += img.size || 0;
+                });
+                
+                uploadedImages.forEach((image, index) => {
+                    const previewItem = document.createElement('div');
+                    previewItem.className = 'preview-item';
+                    
+                    const img = document.createElement('img');
+                    img.src = image.url;
+                    img.alt = image.name;
+                    
+                    // If dimensions are not loaded yet, load them when image loads
+                    if (!image.width || !image.height) {
+                        img.onload = function() {
+                            image.width = img.naturalWidth;
+                            image.height = img.naturalHeight;
+                            updatePreview();
+                        };
+                    }
+                    
+                    const removeBtn = document.createElement('button');
+                    removeBtn.className = 'remove-image';
+                    removeBtn.innerHTML = '&times;';
+                    removeBtn.addEventListener('click', function(e) {
+                        e.stopPropagation();
+                        uploadedImages.splice(index, 1);
+                        updatePreview();
+                    });
+                    
+                    // Add file size and dimensions label
+                    const sizeLabel = document.createElement('div');
+                    sizeLabel.className = 'file-size';
+                    const dimensionsText = image.width && image.height 
+                        ? `${image.width}×${image.height}px` 
+                        : 'Loading...';
+                    sizeLabel.textContent = `${dimensionsText} • ${image.sizeFormatted || formatFileSize(image.size || 0)}`;
+                    
+                    previewItem.appendChild(img);
+                    previewItem.appendChild(removeBtn);
+                    previewItem.appendChild(sizeLabel);
+                    previewContainer.appendChild(previewItem);
+                });
+                
+                // Show total size and dimensions info below preview
+                const dimensionsInfo = uploadedImages
+                    .filter(img => img.width && img.height)
+                    .map(img => `${img.width}×${img.height}px`)
+                    .join(', ');
+                
+                const totalSizeInfo = document.createElement('div');
+                totalSizeInfo.className = 'total-size-info';
+                totalSizeInfo.style.cssText = 'margin-top: 10px; font-size: 12px; color: #666; text-align: center;';
+                
+                let infoHtml = `<strong>Total size: ${formatFileSize(totalSize)}</strong> (${uploadedImages.length} image${uploadedImages.length !== 1 ? 's' : ''})`;
+                if (dimensionsInfo) {
+                    infoHtml += `<br><span style="font-size: 11px;">Dimensions: ${dimensionsInfo}</span>`;
+                }
+                totalSizeInfo.innerHTML = infoHtml;
+                previewContainer.parentElement.appendChild(totalSizeInfo);
+            }
+            
+            // Handle tags
+            tagInput.addEventListener('keydown', function(e) {
+                if (e.key === 'Enter') {
+                    e.preventDefault();
+                    const tag = tagInput.value.trim();
+                    if (tag && !tags.includes(tag)) {
+                        tags.push(tag);
+                        updateTags();
+                        tagInput.value = '';
+                    }
+                }
+            });
+            
+            function updateTags() {
+                // Remove existing tag elements
+                const existingTags = tagsContainer.querySelectorAll('.tag');
+                existingTags.forEach(tag => tag.remove());
+                
+                // Add current tags
+                tags.forEach((tag, index) => {
+                    const tagElement = document.createElement('div');
+                    tagElement.className = 'tag';
+                    tagElement.innerHTML = `
+                        ${tag}
+                        <button type="button" class="tag-remove" data-index="${index}">&times;</button>
+                    `;
+                    tagsContainer.insertBefore(tagElement, tagInput);
+                });
+                
+                // Add event listeners to remove buttons
+                const removeButtons = tagsContainer.querySelectorAll('.tag-remove');
+                removeButtons.forEach(button => {
+                    button.addEventListener('click', function() {
+                        const index = parseInt(this.getAttribute('data-index'));
+                        tags.splice(index, 1);
+                        updateTags();
+                    });
+                });
+            }
+            
+            // Handle form submission
+            submitBtn.addEventListener('click', async function() {
+                const form = document.getElementById('sellItemForm');
+                
+                // Validate required fields
+                const requiredFields = ['itemName', 'itemCategory', 'itemPrice', 'itemLocation', 'itemDescription', 'phoneNumber'];
+                let isValid = true;
+                
+                requiredFields.forEach(field => {
+                    const input = document.getElementById(field);
+                    if (!input.value.trim()) {
+                        isValid = false;
+                        input.style.borderColor = 'red';
+                    } else {
+                        input.style.borderColor = '#ddd';
+                    }
+                });
+                
+                if (!isValid) {
+                    alert('Please fill in all required fields.');
+                    return;
+                }
+                
+                // Prepare data for submission
+                const listingData = {
+                    title: document.getElementById('itemName').value,
+                    category: document.getElementById('itemCategory').value,
+                    price: document.getElementById('itemPrice').value,
+                    location: document.getElementById('itemLocation').value,
+                    description: document.getElementById('itemDescription').value,
+                    tags: tags.join(','),
+                    phone_number: document.getElementById('phoneNumber').value,
+                    whatsapp_link: document.getElementById('whatsappLink').value,
+                    image_url: uploadedImages.length > 0 ? uploadedImages[0].url : null
+                };
+                
+                // Submit to database
+                try {
+                    const response = await fetch('/api/listings', {
+                        method: 'POST',
+                        headers: {
+                            'Content-Type': 'application/json'
+                        },
+                        credentials: 'include',
+                        body: JSON.stringify(listingData)
+                    });
+                    
+                    if (response.ok) {
+                        const data = await response.json();
+                        const newListing = data.listing;
+                        
+                        // Show success message from server
+                        alert(data.message || 'Your item has been submitted successfully! It will be visible after admin approval.');
+                        
+                        // IMPORTANT: New listing is pending approval
+                        // It will NOT appear on the website until admin approves it
+                        // The listing has been sent to the admin panel for review
+                        console.log('✅ Listing submitted - Status:', data.listing?.status || 'pending');
+                        console.log('⚠️ Listing will NOT appear on website until admin approval');
+                        
+                        // Reset form and close modal
+                        form.reset();
+                        uploadedImages = [];
+                        tags = [];
+                        updatePreview();
+                        updateTags();
+                        modal.style.display = 'none';
+                        document.body.style.overflow = 'auto';
+                        
+                        // Reload listings from database (will only show approved listings)
+                        // The new pending listing will NOT appear here
+                        loadListingsFromDatabase();
+                    } else {
+                        const errorData = await response.json().catch(() => ({}));
+                        alert(errorData.error || 'Failed to save listing. Please try again.');
+                    }
+                } catch (error) {
+                    console.error('Error saving listing:', error);
+                    alert('Failed to save listing. Please try again.');
+                }
+            });
+        }
+
+        // Initialize login required modal
+        function initializeLoginRequiredModal() {
+            const loginRequiredModal = document.getElementById('loginRequiredModal');
+            const closeLoginRequired = document.getElementById('closeLoginRequired');
+            
+            // Close modal when cancel button is clicked
+            closeLoginRequired.addEventListener('click', function() {
+                loginRequiredModal.style.display = 'none';
+                document.body.style.overflow = 'auto';
+            });
+            
+            // Close modal when clicking outside the modal
+            window.addEventListener('click', function(e) {
+                if (e.target === loginRequiredModal) {
+                    loginRequiredModal.style.display = 'none';
+                    document.body.style.overflow = 'auto';
+                }
+            });
+        }
+
+        // Hover effects
+        const categoryCards = document.querySelectorAll('.category-card');
+        categoryCards.forEach(card => {
+            card.addEventListener('mouseenter', function() {
+                this.style.transform = 'translateY(-5px)';
+            });
+            card.addEventListener('mouseleave', function() {
+                this.style.transform = 'translateY(0)';
+            });
+        });
+
+        const listingCards = document.querySelectorAll('.listing-card');
+        listingCards.forEach(card => {
+            card.addEventListener('mouseenter', function() {
+                this.style.transform = 'translateY(-5px)';
+            });
+            card.addEventListener('mouseleave', function() {
+                this.style.transform = 'translateY(0)';
+            });
+        });
+    </script>
+</body>
+</html>

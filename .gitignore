@@ -1,0 +1,9 @@
+
+
+.ht-ai-plugin/
+.qwen/
+.gemini/
+.vercel
+.env.local
+node_modules/
+
